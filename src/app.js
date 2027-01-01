@@ -158,7 +158,6 @@ function handleKeydown(event) {
   if (step.modifiers?.includes("SHIFT") && (event.code === "ShiftLeft" || event.code === "ShiftRight")) return;
   if (step.modifiers?.includes("ALT") && (event.code === "AltLeft" || event.code === "AltRight")) return;
   const correct = (step.codes || [step.code].filter(Boolean)).length
-    ? Engine.matches(event,step)
     ? Engine.matches(event,step,{previousModifierCode:state.lastShiftCode})
     : false;
   state.attempts += 1;
