@@ -76,3 +76,10 @@ test("los layouts desconocidos usan fallback LATAM sin romper el motor", () => {
   assert.equal(Engine.labelForCode("Semicolon", "unknown"), "Ñ");
   assert.equal(Engine.shiftedLabel("Digit1", "unknown"), "!");
 });
+
+test("muestra referencias de AltGr por distribución", () => {
+  assert.equal(Engine.altGrLabel("KeyQ", "latam"), "@");
+  assert.equal(Engine.altGrLabel("Digit2", "es"), "@");
+  assert.equal(Engine.altGrLabel("KeyE", "es"), "€");
+  assert.equal(Engine.altGrLabel("KeyQ", "us"), "");
+});
