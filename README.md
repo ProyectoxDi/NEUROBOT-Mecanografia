@@ -53,3 +53,10 @@ Con Node.js 18 o superior: `node --test`. GitHub Actions ejecuta comprobaciones 
 
 ### Guía visual y práctica de palabras
 La interfaz incluye una guía dinámica de dedos que resalta la mano y el dedo sugeridos, animación sutil al acertar y una lección de palabras cortas construidas con teclas de la fila central (sal, ala, sala, las). La práctica presenta el avance letra por letra y respeta la preferencia del sistema para reducir movimiento.
+
+\n## Experiencia de práctica ampliada
+- Tema claro y oscuro, con preferencia guardada en el dispositivo.
+- Lección de bloque numérico que distingue físicamente las teclas Numpad de la fila superior.
+- Reto mixto de repaso con Shift, AltGr y teclado numérico.
+- Ruta didáctica con introducción, objetivo visible, guía de dedos, práctica por pasos y retroalimentación inmediata.
+- La distribución elegida debe coincidir con el teclado físico y el sistema operativo.
