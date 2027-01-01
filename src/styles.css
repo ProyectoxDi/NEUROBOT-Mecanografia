@@ -47,3 +47,27 @@ body[data-theme="light"] .clear-typed{background:#fff;color:#344b63;border-color
 body[data-theme="light"] .typed-output{background:#fff;color:#08766c;border-color:#cbd9e6}
 body[data-theme="light"] .typed-output.is-empty{color:#75879a}
 @media(prefers-reduced-motion:reduce){.typed-output:not(.is-empty)::after{animation:none}}
+
+.typing-result{max-width:100%;margin:0 0 18px;padding:15px 17px;border-radius:14px}
+.typed-output{min-height:58px;max-height:150px;font-size:clamp(16px,2vw,20px);letter-spacing:.02em}
+.theme-toggle{width:38px;height:38px;display:grid;place-items:center;padding:0;border-radius:50%;font-size:20px;line-height:1}
+.theme-toggle:hover{filter:brightness(1.12)}
+.theme-toggle:focus-visible{outline:3px solid #7ddfd3;outline-offset:3px}
+body[data-theme="light"] .welcome h1{color:#172638}body[data-theme="light"] .welcome h1 span{color:#245eb4}
+body[data-theme="light"] .eyebrow{color:#08796e}
+body[data-theme="light"] .art-key{background:linear-gradient(145deg,#fff,#dfe9f4);border-color:#c3d1e0;color:#263b52;box-shadow:0 8px 20px #26384e18}
+body[data-theme="light"] .art-key.accent{background:linear-gradient(145deg,#75dcd0,#82b7ef);color:#102b36}body[data-theme="light"] .art-spark{color:#326bc0}
+body[data-theme="light"] .lesson-number{color:#526d87}body[data-theme="light"] .lesson-status{color:#08796e}body[data-theme="light"] .tip-icon{color:#946000}body[data-theme="light"] .instruction-icon{color:#08796e}
+body[data-theme="light"] .target-key{box-shadow:0 0 20px #168d8018}body[data-theme="light"] .legend{color:#53677e}body[data-theme="light"] .legend i{background:#08796e}
+body[data-theme="light"] .key.target{box-shadow:0 0 0 2px #08796e55,0 2px 0 #a8c8c0}body[data-theme="light"] .key-alternates{color:#405b76}
+body[data-theme="light"] .finger-guide-heading span:last-child{color:#08796e}body[data-theme="light"] .finger-guide-note{color:#53677e}
+body[data-theme="light"] .finger.active{color:#075f57}body[data-theme="light"] .finger.active i{background:linear-gradient(180deg,#78d9ce,#299b90);border-color:#08796e;box-shadow:0 0 12px #08796e33,inset 0 -4px 0 #16766e}
+body[data-theme="light"] .hand-name{color:#53677e}body[data-theme="light"] .word-guide-top{color:#53677e}body[data-theme="light"] .word-guide-top b{color:#08796e}body[data-theme="light"] .word-guide p{color:#405b76}
+body[data-theme="light"] .progress-label{color:#53677e}body[data-theme="light"] .progress-label b{color:#08796e}body[data-theme="light"] .progress-track{background:#d5e0eb}body[data-theme="light"] .progress-track span{background:linear-gradient(90deg,#168d80,#3978c8)}
+body[data-theme="light"] .feedback.good{color:#087456}body[data-theme="light"] .feedback.bad{color:#a52e27}body[data-theme="light"] .stat-icon{color:#326bc0}body[data-theme="light"] .stats b{color:#172638}
+body[data-theme="light"] .daily-goal p{color:#53677e}body[data-theme="light"] .daily-goal-heading span{color:#08796e}body[data-theme="light"] .daily-goal-track span{background:linear-gradient(90deg,#168d80,#55bfae)}
+body[data-theme="light"] .help-panel b{color:#172638}body[data-theme="light"] .help-panel li{color:#40536a}
+body[data-theme="light"] button:focus-visible,body[data-theme="light"] select:focus-visible{outline-color:#08796e}
+body[data-theme="light"] .theme-toggle{background:#fff;color:#273e55;border-color:#c3d1e0;box-shadow:0 2px 7px #24364b18}
+body[data-theme="dark"] .theme-toggle{background:#1b2b3e;color:#f2f6fb;border-color:#40536b}
+@media(max-width:600px){.typing-result{padding:12px;margin-bottom:14px}.typed-output{min-height:54px;max-height:120px}.theme-toggle{width:36px;height:36px;font-size:19px}}
