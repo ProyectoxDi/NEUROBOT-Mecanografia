@@ -33,3 +33,17 @@ body[data-theme="light"] .daily-goal-heading{color:#26384d}body[data-theme="ligh
 body[data-theme="light"] select,body[data-theme="light"] .theme-toggle,body[data-theme="light"] .secondary-button,body[data-theme="light"] .help-button{background:#fff;color:#26384d;border-color:#c5d2e0}
 body[data-theme="light"] .level-pill,body[data-theme="light"] .step-chip{background:#e3f5f1;color:#176b61;border-color:#b9e3da}
 @media(max-width:700px){.top-actions{flex-wrap:wrap;justify-content:flex-end}.theme-toggle{font-size:10px;padding:7px 9px}}
+
+.typing-result{margin:0 0 19px;padding:14px 16px;border:1px solid #34485f;border-radius:13px;background:linear-gradient(145deg,#17263a,#111d2e);box-shadow:inset 0 1px 0 #ffffff08}
+.typing-result-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px;color:#9eb2c9;font-size:9px;font-weight:850;letter-spacing:.13em}
+.clear-typed{border:1px solid #43566d;border-radius:7px;padding:5px 9px;background:#1d3046;color:#cbd8e8;font-size:10px;font-weight:700;cursor:pointer}
+.typed-output{min-height:49px;max-height:116px;overflow-y:auto;padding:10px 12px;border:1px solid #293e55;border-radius:8px;background:#0b1523;color:#83eadb;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:17px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.typed-output.is-empty{color:#6f8299;font-family:inherit;font-size:12px;font-style:italic}
+.typed-output:not(.is-empty)::after{content:"";display:inline-block;width:2px;height:1em;margin-left:3px;vertical-align:-.12em;background:#83eadb;animation:typed-caret 1s steps(2,start) infinite}
+@keyframes typed-caret{to{visibility:hidden}}
+body[data-theme="light"] .typing-result{background:linear-gradient(145deg,#e8f1fa,#f5f8fc);border-color:#d1deea}
+body[data-theme="light"] .typing-result-heading{color:#52677e}
+body[data-theme="light"] .clear-typed{background:#fff;color:#344b63;border-color:#c5d2e0}
+body[data-theme="light"] .typed-output{background:#fff;color:#08766c;border-color:#cbd9e6}
+body[data-theme="light"] .typed-output.is-empty{color:#75879a}
+@media(prefers-reduced-motion:reduce){.typed-output:not(.is-empty)::after{animation:none}}
