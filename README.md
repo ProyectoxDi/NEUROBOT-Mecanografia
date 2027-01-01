@@ -1,22 +1,27 @@
 # NEUROBOT Mecanografía
 
 Plataforma educativa de mecanografía para principiantes absolutos, estudiantes y adultos.
-El proyecto comienza como una aplicación web estática, sin dependencias de pago.
+Aplicación web estática, sin frameworks ni dependencias de pago.
 
 ## Estado
-**MVP inicial — base de producto y experiencia interactiva.** No es todavía una plataforma completa.
+**MVP en auditoría funcional — correcciones iniciales en la rama `develop`.**
 
-## Funcionalidades incluidas
-- Selección inicial de distribución: Español Latinoamérica, Español España y US English.
-- Teclado virtual visual con resaltado de la tecla objetivo.
+## Funcionalidades
+- Selector de distribución Español Latinoamérica, Español España y English US.
+- Teclado virtual basado en posiciones físicas (`KeyboardEvent.code`).
 - Lecciones introductorias de fila central, Shift y Alt.
-- Ejercicios guiados con progreso, precisión y retroalimentación.
-- Persistencia local del progreso mediante `localStorage`.
-- Diseño adaptable a pantallas pequeñas.
+- Validación de combinaciones Shift + tecla.
+- Progreso de lección, precisión y retroalimentación.
+- Persistencia local del progreso completado y de la distribución elegida.
+- Diseño adaptable.
 
-## Ejecutar localmente
-No requiere instalación ni compilación. Abre `index.html` en un navegador moderno.
-Para un servidor local, puedes ejecutar `python -m http.server 8000` desde la raíz y visitar `http://localhost:8000`.
+## Ejecutar
+Abre `index.html` en un navegador moderno, o inicia un servidor local:
+`python -m http.server 8000` y visita `http://localhost:8000`.
+
+## Pruebas automatizadas
+Requiere Node.js 18 o superior. Ejecuta:
+`node --test`
 
 ## Estructura
 ```text
@@ -24,25 +29,24 @@ Para un servidor local, puedes ejecutar `python -m http.server 8000` desde la ra
 ├── index.html
 ├── src/
 │   ├── app.js
+│   ├── lesson-engine.js
 │   └── styles.css
-├── docs/
-│   └── architecture.md
-├── .gitignore
-└── README.md
+├── tests/
+│   └── lesson-engine.test.cjs
+└── docs/
+    └── architecture.md
 ```
 
-## Limitaciones conocidas del MVP
-- La detección de teclas depende de la distribución real configurada en el sistema y del navegador.
-- Los atajos Alt varían según sistema operativo, navegador, idioma y aplicación. Los ejemplos se presentan como práctica de modificador, no como combinaciones universales.
-- El teclado virtual es una guía visual; no sustituye la configuración del teclado físico.
-- No hay cuentas, sincronización entre dispositivos ni analítica remota.
+## Límites conocidos
+- Los ejercicios usan códigos físicos de tecla. La etiqueta visible cambia en la tecla de posición Semicolon entre layouts español y US; no pretende modelar todos los símbolos, teclas muertas ni variantes ISO/ANSI.
+- Los navegadores y sistemas pueden interceptar Alt. La captura no está garantizada en todas las combinaciones o plataformas.
+- AltGr se comporta de manera distinta según sistema y distribución; aún no se enseña una secuencia de caracteres AltGr como universal.
+- No hay cuentas ni sincronización entre dispositivos.
+- Las pruebas unitarias no sustituyen pruebas manuales en Chrome, Firefox, Safari y distintos teclados físicos.
 
-## Próximas etapas propuestas
-1. Validar el MVP con usuarios principiantes.
-2. Añadir más distribuciones y un mapa completo de teclas.
-3. Desarrollar rutas curriculares y evaluaciones.
-4. Añadir accesibilidad, perfiles y métricas de aprendizaje.
-5. Preparar despliegue Cloudflare Pages y pruebas automatizadas.
-
-## Licencia
-Pendiente de decisión del responsable del proyecto.
+## Siguientes pasos
+1. Validación manual multi navegador y teclado.
+2. Ampliar mapas completos de layouts y AltGr.
+3. Añadir pruebas de interfaz y accesibilidad.
+4. Validación pedagógica con usuarios principiantes.
+5. Preparar despliegue cuando se apruebe.
