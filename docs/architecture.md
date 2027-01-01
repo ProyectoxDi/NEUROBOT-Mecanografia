@@ -1,37 +1,29 @@
-# Arquitectura y auditoría funcional
+# Arquitectura y criterios de aprendizaje
 
-## Arquitectura
-- `index.html`: estructura semántica y carga de recursos.
-- `src/styles.css`: diseño responsive y estados visuales.
-- `src/lesson-engine.js`: lógica pura de comparación por código físico y etiquetas por distribución; se puede probar en Node.js y navegador.
-- `src/app.js`: estado de la sesión, renderizado, persistencia local y eventos de teclado.
-- `tests/lesson-engine.test.cjs`: pruebas unitarias con el runner nativo de Node.
+## Componentes
+- `index.html`: estructura semántica, navegación de lecciones y regiones accesibles.
+- `src/styles.css`: interfaz adaptable, teclado visual y foco visible.
+- `src/lesson-engine.js`: etiquetas por distribución, símbolos Shift y validación de modificadores.
+- `src/app.js`: contenido pedagógico, progreso, métricas, persistencia local y eventos.
+- `tests/lesson-engine.test.cjs`: pruebas unitarias del motor.
 
-## Decisiones de la fase 2
-- Se usa `KeyboardEvent.code` para identificar la posición física y evitar que Shift cambie la identidad de la tecla base.
-- Las lecciones Shift requieren `shiftKey` en la tecla objetivo. La pulsación inicial de Shift no se contabiliza como error.
-- Los pasos que declaran `codes` respetan exactamente esos códigos físicos. La secuencia de Shift registra el lado usado al inicio y exige el lado contrario al final.
-- Alt izquierdo y derecho se validan contra el lado declarado en cada paso; AltGraph solo se acepta como variante del código físico `AltRight`.
-- Alt izquierdo y derecho se validan por separado. En la posición derecha se admite el evento AltGraph, usado por algunos teclados como AltGr; no se confunde con AltGraph en la posición izquierda.
-- La lección tiene un estado terminal: al completarse alcanza 100 % y deja de aceptar pulsaciones.
-- Se ignoran eventos repetidos (`event.repeat`) y composición de texto.
-- Lectura y escritura de LocalStorage están protegidas ante datos corruptos o almacenamiento bloqueado.
-- La distribución elegida actualiza las etiquetas visibles de las posiciones que difieren en el MVP.
+## Criterios de las cinco propuestas
+1. **Principiante absoluto:** lenguaje directo, explicación previa, ayuda contextual y ruta de cinco lecciones.
+2. **Técnica de digitación:** asignación de dedos, fila central como posición de descanso y alcance de filas superior e inferior.
+3. **Distribuciones:** selector persistente LATAM / España / US, etiquetas físicas y ejemplos de símbolos. No se presenta el mapa como cobertura completa de cada variante regional.
+4. **Modificadores:** Shift real, lados diferenciados, Alt y ejemplos AltGr por distribución. Las combinaciones se etiquetan como ejemplos dependientes del teclado.
+5. **Evaluación:** precisión acumulada, KPM, racha, completitud y tecla con mayor número de errores.
 
-## Hallazgos corregidos
-1. Combinaciones Shift no comprobaban el modificador.
-2. El último paso no alcanzaba 100 % y podía repetirse indefinidamente.
-3. El selector de distribución solo guardaba una preferencia sin cambiar el teclado visual.
-4. Las repeticiones automáticas podían inflar intentos y aciertos.
-5. Un valor LocalStorage inválido podía impedir el arranque.
+## Validación
+- `KeyboardEvent.code` identifica la posición física.
+- `shiftKey` y `getModifierState("AltGraph")` verifican modificadores.
+- Eventos repetidos y composición de texto se ignoran.
+- El estado se guarda defensivamente en LocalStorage.
+- KPM se calcula como pulsaciones correctas por minuto de la sesión activa; no se etiqueta como WPM.
+- Las métricas de errores se agrupan por objetivo de práctica, no constituyen diagnóstico de habilidad.
 
-## Riesgos y límites abiertos
-- Alt puede ser reservado por el navegador o sistema operativo. La aplicación no puede garantizar que cada evento llegue a la página.
-- La etiqueta Semicolon representa Ñ en los layouts españoles y ; en US, pero faltan mapas completos, diferencias ISO/ANSI, AltGr y teclas muertas.
-- El teclado visual sigue siendo una representación simplificada, no una reproducción exhaustiva de todos los teclados.
-- La suite unitaria se ejecuta en CI con GitHub Actions; no sustituye pruebas reales de navegador ni pruebas con teclados físicos.
-- La accesibilidad requiere una revisión manual con lector de pantalla y navegación completa por teclado.
-
-## Pruebas
-Ejecutar con Node.js 18 o superior:
-`node --test`
+## Riesgos abiertos
+- Algunos navegadores y sistemas operativos interceptan Alt y combinaciones reservadas.
+- Las leyendas y símbolos varían en teclados ISO/ANSI, variantes regionales y distribuciones personalizadas.
+- No se ha hecho todavía una prueba observacional con principiantes, lector de pantalla ni dispositivos físicos variados.
+- No se sincroniza el progreso entre dispositivos.
