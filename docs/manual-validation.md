@@ -58,3 +58,12 @@ Usar uno de estos estados por caso: pendiente, aprobado, fallido o no aplicable.
 ## Criterio de salida
 
 No avanzar a las siguientes fases como si la validación estuviera cerrada mientras existan casos críticos pendientes. Las pruebas unitarias verifican la lógica del motor, pero no sustituyen la validación con hardware real, navegadores, estudiantes ni tecnologías de asistencia.
+
+## 6. Guía visual y reto de palabras
+
+1. En cada paso, confirmar que se ilumina la mano y el dedo indicado por la instrucción.
+2. Comprobar que el teclado visual destaca la tecla objetivo y también Shift o AltGr cuando corresponde.
+3. Completar la lección 06 y verificar el avance letra por letra en las palabras `sal`, `ala`, `sala` y `las`.
+4. Confirmar que los estados de letra pendiente, actual y completada se distinguen también mediante forma/posición, no solo color.
+5. Activar la preferencia de reducir movimiento del sistema y verificar que las animaciones se desactivan sin perder las indicaciones.
+6. Repetir en móvil y escritorio, comprobando que la guía de manos y las palabras no producen desplazamiento horizontal.
