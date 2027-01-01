@@ -30,7 +30,7 @@ const lessons = {
     description:"Alt es una tecla modificadora. Practicaremos localizar sus dos posiciones. El navegador o el sistema pueden reservar algunos atajos.",
     steps:[
       {key:"ALT",codes:["AltLeft"],hint:"Pulsa Alt izquierdo. Si el navegador intercepta la tecla, prueba otro navegador."},
-      {key:"ALT",codes:["AltRight"],hint:"Pulsa Alt derecho. En algunos teclados esta tecla funciona como AltGr y su comportamiento varía."}
+      {key:"ALT",codes:["AltRight"],hint:"Pulsa Alt derecho. En algunos teclados se identifica como AltGr; la aplicación reconoce esa variante física."}
     ]
   }
 };
@@ -40,7 +40,7 @@ const keyboardRows = [
   ["KeyQ","KeyW","KeyE","KeyR","KeyT","KeyY","KeyU","KeyI","KeyO","KeyP"],
   ["KeyA","KeyS","KeyD","KeyF","KeyG","KeyH","KeyJ","KeyK","KeyL","Semicolon"],
   ["KeyZ","KeyX","KeyC","KeyV","KeyB","KeyN","KeyM"],
-  ["ShiftLeft","ControlLeft","AltLeft","Space","AltRight","ControlRight","Enter"]
+  ["ShiftLeft","ControlLeft","AltLeft","Space","AltRight","ControlRight","ShiftRight"]
 ];
 
 function safeRead(key, fallback) {
@@ -113,6 +113,9 @@ function render() {
   }
   $("progress-text").textContent = `${percent}%`;
   $("progress-bar").style.width = `${percent}%`;
+  $("progress-bar").parentElement.setAttribute("aria-valuenow",String(percent));
+  const homeLabel = document.querySelector('[data-lesson="home"] small');
+  homeLabel.textContent = state.layout === "us" ? "Encuentra las teclas A S D F J K L ;" : "Encuentra las teclas A S D F J K L Ñ";
   document.querySelectorAll(".lesson-item").forEach(button => {
     const active = button.dataset.lesson === state.lesson;
     button.classList.toggle("active",active);
