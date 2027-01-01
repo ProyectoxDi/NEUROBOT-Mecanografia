@@ -27,16 +27,28 @@
     return labels[code] || BASE_LABELS[code] || code;
   }
 
-  function matches(event, step) {
+  function matches(event, step, context = {}) {
     if (!event || !step) return false;
     const code = event.code || "";
-    if (step.key === "SHIFT") return code === "ShiftLeft" || code === "ShiftRight";
-    if (step.key === "ALT") return code === "AltLeft" ? event.key === "Alt" : code === "AltRight" && (event.key === "Alt" || event.key === "AltGraph");
-    if (step.code && code !== step.code) return false;
+
+    let expectedCodes = step.codes || (step.code ? [step.code] : []);
+    if (step.oppositeOfPrevious === "SHIFT") {
+      const previous = context.previousModifierCode;
+      if (previous !== "ShiftLeft" && previous !== "ShiftRight") return false;
+      expectedCodes = [previous === "ShiftLeft" ? "ShiftRight" : "ShiftLeft"];
+    }
+    if (expectedCodes.length && !expectedCodes.includes(code)) return false;
+
+    if (step.key === "SHIFT") return (code === "ShiftLeft" || code === "ShiftRight") && expectedCodes.includes(code);
+    if (step.key === "ALT") {
+      if (code !== "AltLeft" && code !== "AltRight") return false;
+      if (code === "AltRight") return event.key === "Alt" || event.key === "AltGraph";
+      return event.key === "Alt";
+    }
     const modifiers = step.modifiers || [];
     if (modifiers.includes("SHIFT") && !event.shiftKey) return false;
     if (modifiers.includes("ALT") && !(event.altKey && !event.getModifierState?.("AltGraph"))) return false;
-    return Boolean(step.code);
+    return Boolean(step.code && code === step.code);
   }
 
   return {labelForCode, matches};
