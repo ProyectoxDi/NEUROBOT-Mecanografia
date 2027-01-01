@@ -164,3 +164,11 @@ body[data-theme="light"] .key{color:#20384f;border-color:#b8c7d6;box-shadow:0 2p
 body[data-theme="light"] .key-alternates{color:#3f5870}
 body[data-theme="light"] .key.target{background:#bce9df;color:#064c45;border-color:#08796e}
 body[data-theme="dark"] .key-alternates{color:#a9bfd5}
+
+/* Desfase entre filas para reproducir la geometría escalonada de un teclado físico. */
+.keyboard-main .key-row:nth-child(2){padding-inline:2.2% 1.2%}
+.keyboard-main .key-row:nth-child(3){padding-inline:4.2% 1.2%}
+.keyboard-main .key-row:nth-child(4){padding-inline:1.2% 2.2%}
+.keyboard-main .key-row:nth-child(5){padding-inline:5%}
+.keyboard.layout-iso .key[data-code="Enter"]{min-height:clamp(34px,3.3vw,46px)}
+@media(max-width:700px){.keyboard-main .key-row:nth-child(2){padding-inline:2% 1%}.keyboard-main .key-row:nth-child(3){padding-inline:4% 1%}.keyboard-main .key-row:nth-child(4){padding-inline:1% 2%}.keyboard-main .key-row:nth-child(5){padding-inline:4%}}
