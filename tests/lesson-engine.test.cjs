@@ -1,11 +1,78 @@
-const test=require("node:test");
-const assert=require("node:assert/strict");
-const Engine=require("../src/lesson-engine.js");
-function key(code,o={}){return{code,key:o.key??(code.startsWith("Alt")?"Alt":code),shiftKey:Boolean(o.shiftKey),altKey:Boolean(o.altKey),getModifierState:n=>n==="AltGraph"&&Boolean(o.altGraph)};}
-test("etiquetas físicas para tres distribuciones",()=>{assert.equal(Engine.labelForCode("Semicolon","latam"),"Ñ");assert.equal(Engine.labelForCode("Semicolon","es"),"Ñ");assert.equal(Engine.labelForCode("Semicolon","us"),";");assert.equal(Engine.labelForCode("Backquote","es"),"º");assert.equal(Engine.labelForCode("Backquote","us"),"`");});
-test("símbolos Shift cambian según distribución",()=>{assert.equal(Engine.shiftedLabel("Digit1","latam"),"!");assert.equal(Engine.shiftedLabel("Digit2","es"),"\"");assert.equal(Engine.shiftedLabel("Digit2","us"),"@");});
-test("valida tecla base y rechaza otra posición",()=>{assert.equal(Engine.matches(key("KeyA"),{key:"A",code:"KeyA"}),true);assert.equal(Engine.matches(key("KeyS"),{key:"A",code:"KeyA"}),false);});
-test("Shift real requerido",()=>{const s={key:"A",code:"KeyA",modifiers:["SHIFT"]};assert.equal(Engine.matches(key("KeyA"),s),false);assert.equal(Engine.matches(key("KeyA",{shiftKey:true}),s),true);});
-test("Shift respeta lado y secuencia opuesta",()=>{const s={key:"SHIFT",codes:["ShiftLeft","ShiftRight"]};assert.equal(Engine.matches(key("ShiftLeft"),s),true);assert.equal(Engine.matches(key("ShiftRight"),s),true);const o={...s,oppositeOfPrevious:"SHIFT"};assert.equal(Engine.matches(key("ShiftRight"),o,{previousModifierCode:"ShiftLeft"}),true);assert.equal(Engine.matches(key("ShiftLeft"),o,{previousModifierCode:"ShiftLeft"}),false);assert.equal(Engine.matches(key("ShiftRight"),o),false);});
-test("Alt izquierdo y derecho se validan por separado",()=>{assert.equal(Engine.matches(key("AltLeft"),{key:"ALT",codes:["AltLeft"]}),true);assert.equal(Engine.matches(key("AltRight"),{key:"ALT",codes:["AltLeft"]}),false);assert.equal(Engine.matches(key("AltRight",{key:"AltGraph"}),{key:"ALT",codes:["AltRight"]}),true);});
-test("AltGr requiere estado AltGraph real",()=>{const s={key:"Q",code:"KeyQ",modifiers:["ALTGR"]};assert.equal(Engine.matches(key("KeyQ",{altKey:true}),s),false);assert.equal(Engine.matches(key("KeyQ",{altKey:true,altGraph:true}),s),true);});
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const Engine = require("../src/lesson-engine.js");
+
+function key(code, options = {}) {
+  return {
+    code,
+    key: options.key ?? (code.startsWith("Alt") ? "Alt" : code),
+    shiftKey: Boolean(options.shiftKey),
+    altKey: Boolean(options.altKey),
+    getModifierState: name => name === "AltGraph" && Boolean(options.altGraph)
+  };
+}
+
+test("etiquetas físicas de referencia para LATAM, España y US", () => {
+  assert.equal(Engine.labelForCode("Semicolon", "latam"), "Ñ");
+  assert.equal(Engine.labelForCode("Semicolon", "es"), "Ñ");
+  assert.equal(Engine.labelForCode("Semicolon", "us"), ";");
+  assert.equal(Engine.labelForCode("Backquote", "es"), "º");
+  assert.equal(Engine.labelForCode("Backquote", "us"), "`");
+  assert.equal(Engine.labelForCode("KeyQ", "latam"), "Q");
+  assert.equal(Engine.labelForCode("NoSuchCode", "us"), "NoSuchCode");
+});
+
+test("símbolos de la fila numérica con Shift según distribución", () => {
+  assert.equal(Engine.shiftedLabel("Digit1", "latam"), "!");
+  assert.equal(Engine.shiftedLabel("Digit2", "es"), '"');
+  assert.equal(Engine.shiftedLabel("Digit3", "es"), "·");
+  assert.equal(Engine.shiftedLabel("Digit2", "us"), "@");
+  assert.equal(Engine.shiftedLabel("Digit6", "us"), "^");
+});
+
+test("símbolos de puntuación con Shift según distribución", () => {
+  assert.equal(Engine.shiftedLabel("Equal", "es"), "¿");
+  assert.equal(Engine.shiftedLabel("Minus", "us"), "_");
+  assert.equal(Engine.shiftedLabel("Slash", "us"), "?");
+  assert.equal(Engine.shiftedLabel("Semicolon", "us"), ":");
+});
+
+test("valida posición física y rechaza otra tecla", () => {
+  assert.equal(Engine.matches(key("KeyA"), { key: "A", code: "KeyA" }), true);
+  assert.equal(Engine.matches(key("KeyS"), { key: "A", code: "KeyA" }), false);
+});
+
+test("Shift real requerido para una combinación", () => {
+  const step = { key: "A", code: "KeyA", modifiers: ["SHIFT"] };
+  assert.equal(Engine.matches(key("KeyA"), step), false);
+  assert.equal(Engine.matches(key("KeyA", { shiftKey: true }), step), true);
+});
+
+test("Shift acepta ambos lados y la secuencia final exige el contrario", () => {
+  const step = { key: "SHIFT", codes: ["ShiftLeft", "ShiftRight"] };
+  assert.equal(Engine.matches(key("ShiftLeft"), step), true);
+  assert.equal(Engine.matches(key("ShiftRight"), step), true);
+  const opposite = { ...step, oppositeOfPrevious: "SHIFT" };
+  assert.equal(Engine.matches(key("ShiftRight"), opposite, { previousModifierCode: "ShiftLeft" }), true);
+  assert.equal(Engine.matches(key("ShiftLeft"), opposite, { previousModifierCode: "ShiftLeft" }), false);
+  assert.equal(Engine.matches(key("ShiftRight"), opposite), false);
+});
+
+test("Alt izquierdo y derecho se validan por separado", () => {
+  assert.equal(Engine.matches(key("AltLeft"), { key: "ALT", codes: ["AltLeft"] }), true);
+  assert.equal(Engine.matches(key("AltRight"), { key: "ALT", codes: ["AltLeft"] }), false);
+  assert.equal(Engine.matches(key("AltRight", { key: "AltGraph" }), { key: "ALT", codes: ["AltRight"] }), true);
+});
+
+test("AltGr requiere el estado AltGraph y no se confunde con Alt", () => {
+  const step = { key: "Q", code: "KeyQ", modifiers: ["ALTGR"] };
+  assert.equal(Engine.matches(key("KeyQ", { altKey: true }), step), false);
+  assert.equal(Engine.matches(key("KeyQ", { altKey: true, altGraph: true }), step), true);
+  assert.equal(Engine.matches(key("KeyQ", { altKey: true }), { key: "Q", code: "KeyQ", modifiers: ["ALT"] }), true);
+  assert.equal(Engine.matches(key("KeyQ", { altKey: true, altGraph: true }), { key: "Q", code: "KeyQ", modifiers: ["ALT"] }), false);
+});
+
+test("los layouts desconocidos usan fallback LATAM sin romper el motor", () => {
+  assert.equal(Engine.labelForCode("Semicolon", "unknown"), "Ñ");
+  assert.equal(Engine.shiftedLabel("Digit1", "unknown"), "!");
+});
