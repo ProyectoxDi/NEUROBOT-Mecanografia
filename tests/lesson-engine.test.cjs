@@ -35,16 +35,24 @@ test("Shift+tecla numérica valida la posición física y el modificador", () =>
   assert.equal(Engine.matches(key("Digit1",{shiftKey:true}),step),true);
 });
 
-test("la práctica de Shift admite ambos lados", () => {
-  const step = {key:"SHIFT",codes:["ShiftLeft","ShiftRight"]};
-  assert.equal(Engine.matches(key("ShiftLeft"),step),true);
-  assert.equal(Engine.matches(key("ShiftRight"),step),true);
+test("Shift respeta los lados permitidos y exige el lado opuesto en la secuencia", () => {
+  const eitherSide = {key:"SHIFT",codes:["ShiftLeft","ShiftRight"]};
+  assert.equal(Engine.matches(key("ShiftLeft"),eitherSide),true);
+  assert.equal(Engine.matches(key("ShiftRight"),eitherSide),true);
+  const opposite = {key:"SHIFT",codes:["ShiftLeft","ShiftRight"],oppositeOfPrevious:"SHIFT"};
+  assert.equal(Engine.matches(key("ShiftRight"),opposite,{previousModifierCode:"ShiftLeft"}),true);
+  assert.equal(Engine.matches(key("ShiftLeft"),opposite,{previousModifierCode:"ShiftLeft"}),false);
+  assert.equal(Engine.matches(key("ShiftLeft"),opposite,{previousModifierCode:"ShiftRight"}),true);
+  assert.equal(Engine.matches(key("ShiftRight"),opposite),false);
 });
 
-test("Alt distingue Alt izquierdo y acepta AltGraph en la posición derecha", () => {
-  const step = {key:"ALT",codes:["AltLeft"]};
-  assert.equal(Engine.matches(key("AltLeft"),step),true);
-  assert.equal(Engine.matches(key("AltRight"),step),true);
-  assert.equal(Engine.matches(key("AltRight",{key:"AltGraph"}),step),true);
-  assert.equal(Engine.matches(key("AltLeft",{key:"AltGraph"}),step),false);
+test("Alt respeta exactamente el lado configurado y acepta AltGraph solo a la derecha", () => {
+  const left = {key:"ALT",codes:["AltLeft"]};
+  const right = {key:"ALT",codes:["AltRight"]};
+  assert.equal(Engine.matches(key("AltLeft"),left),true);
+  assert.equal(Engine.matches(key("AltRight"),left),false);
+  assert.equal(Engine.matches(key("AltRight"),right),true);
+  assert.equal(Engine.matches(key("AltRight",{key:"AltGraph"}),right),true);
+  assert.equal(Engine.matches(key("AltLeft",{key:"AltGraph"}),left),false);
+  assert.equal(Engine.matches(key("AltLeft"),right),false);
 });
