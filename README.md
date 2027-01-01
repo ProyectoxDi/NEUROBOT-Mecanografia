@@ -39,3 +39,7 @@ Abre `index.html` o inicia `python -m http.server 8000`.
 
 ## Pruebas
 Con Node.js 18 o superior: `node --test`. GitHub Actions ejecuta comprobaciones sintácticas y pruebas unitarias.
+
+
+### Guía visual y práctica de palabras
+La interfaz incluye una guía dinámica de dedos que resalta la mano y el dedo sugeridos, animación sutil al acertar y una lección de palabras cortas construidas con teclas de la fila central (sal, ala, sala, las). La práctica presenta el avance letra por letra y respeta la preferencia del sistema para reducir movimiento.
