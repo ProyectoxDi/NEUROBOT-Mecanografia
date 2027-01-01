@@ -1,34 +1,35 @@
-# Arquitectura inicial
+# Arquitectura y auditoría funcional
 
-## Objetivo
-Mantener un MVP web estático, fácil de desplegar y sin servicios de pago.
+## Arquitectura
+- `index.html`: estructura semántica y carga de recursos.
+- `src/styles.css`: diseño responsive y estados visuales.
+- `src/lesson-engine.js`: lógica pura de comparación por código físico y etiquetas por distribución; se puede probar en Node.js y navegador.
+- `src/app.js`: estado de la sesión, renderizado, persistencia local y eventos de teclado.
+- `tests/lesson-engine.test.cjs`: pruebas unitarias con el runner nativo de Node.
 
-## Componentes
-- `index.html`: estructura semántica y puntos de montaje.
-- `src/styles.css`: presentación responsive y estados visuales.
-- `src/app.js`: catálogo inicial de lecciones, estado de sesión, eventos de teclado y persistencia local.
+## Decisiones de la fase 2
+- Se usa `KeyboardEvent.code` para identificar la posición física y evitar que Shift cambie la identidad de la tecla base.
+- Las lecciones Shift requieren `shiftKey` en la tecla objetivo. La pulsación inicial de Shift no se contabiliza como error.
+- Alt izquierdo y derecho se validan por separado. AltGr no se considera equivalente a Alt.
+- La lección tiene un estado terminal: al completarse alcanza 100 % y deja de aceptar pulsaciones.
+- Se ignoran eventos repetidos (`event.repeat`) y composición de texto.
+- Lectura y escritura de LocalStorage están protegidas ante datos corruptos o almacenamiento bloqueado.
+- La distribución elegida actualiza las etiquetas visibles de las posiciones que difieren en el MVP.
 
-## Flujo de práctica
-1. El usuario elige una lección.
-2. La aplicación presenta una instrucción y una tecla objetivo.
-3. El usuario pulsa una tecla física.
-4. Se compara la entrada normalizada con el objetivo.
-5. Se actualizan progreso y métricas.
-6. Al completar todos los pasos se registra la lección en LocalStorage.
+## Hallazgos corregidos
+1. Combinaciones Shift no comprobaban el modificador.
+2. El último paso no alcanzaba 100 % y podía repetirse indefinidamente.
+3. El selector de distribución solo guardaba una preferencia sin cambiar el teclado visual.
+4. Las repeticiones automáticas podían inflar intentos y aciertos.
+5. Un valor LocalStorage inválido podía impedir el arranque.
 
-## Decisiones y límites
-- Sin framework ni empaquetador para reducir complejidad inicial.
-- El catálogo de lecciones está separado de la lógica de renderizado.
-- La persistencia es local y no equivale a una cuenta de usuario.
-- La selección de distribución todavía no altera completamente el mapa físico ni todos los símbolos. Es una preferencia inicial que requiere implementación posterior.
-- Alt y sus combinaciones requieren una matriz de compatibilidad por sistema operativo, navegador y layout antes de enseñar atajos concretos.
-- El MVP no controla la posición física de los dedos; solo ofrece indicaciones pedagógicas.
+## Riesgos y límites abiertos
+- Alt puede ser reservado por el navegador o sistema operativo. La aplicación no puede garantizar que cada evento llegue a la página.
+- La etiqueta Semicolon representa Ñ en los layouts españoles y ; en US, pero faltan mapas completos, diferencias ISO/ANSI, AltGr y teclas muertas.
+- El teclado visual sigue siendo una representación simplificada, no una reproducción exhaustiva de todos los teclados.
+- No se han ejecutado pruebas reales de navegador ni pruebas con teclados físicos en este entorno.
+- La accesibilidad requiere una revisión manual con lector de pantalla y navegación completa por teclado.
 
-## Riesgos técnicos pendientes
-- El navegador puede interceptar combinaciones con Alt y otras teclas; algunos eventos no llegan a la página.
-- Los nombres y códigos de teclas dependen de teclado y sistema.
-- Falta añadir pruebas unitarias y pruebas automatizadas de navegador.
-- Se requiere revisión de accesibilidad con teclado y lector de pantalla.
-
-## Siguiente incremento recomendado
-Crear un modelo de layouts por distribución con códigos físicos (`KeyboardEvent.code`), etiquetas localizadas, teclas muertas, AltGr y combinaciones documentadas por plataforma.
+## Pruebas
+Ejecutar con Node.js 18 o superior:
+`node --test`
