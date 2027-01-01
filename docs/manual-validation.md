@@ -77,3 +77,16 @@ No avanzar a las siguientes fases como si la validación estuviera cerrada mient
 4. Completar pulsaciones correctas y verificar que el objetivo diario aumenta de 1 en 1 hasta 20.
 5. Recargar la página y confirmar que el avance diario persiste; cambiar la fecha del sistema o probar tras medianoche para confirmar el reinicio diario.
 6. Verificar que el objetivo no se presenta como una racha de días ni como un logro pedagógico: solo cuenta pulsaciones correctas.
+
+
+## 8. Números, signos y símbolos
+
+1. Completar la lección de números del 1 al 0 y comprobar la asignación de dedo de cada tecla de la fila superior.
+2. En cada distribución disponible, comprobar que el teclado visual muestra el símbolo principal y las leyendas alternativas con Shift y AltGr cuando están definidas.
+3. Completar la lección de símbolos: primero pulsaciones sin modificador y después combinaciones con Shift.
+4. Comprobar que las combinaciones de AltGr solo aparecen cuando el mapa de esa distribución contiene un símbolo definido.
+5. Comparar el mapa con la leyenda física del teclado real. Registrar diferencias sin marcar como fallo al estudiante si el hardware o el sistema usa otra variante.
+6. Confirmar que Alt izquierdo y Alt derecho se distinguen y que el ejercicio no ejecuta atajos del sistema operativo.
+7. Repetir en teclados físicos LATAM, España ISO y US ANSI, anotando teclas ausentes o símbolos que el navegador no reporte.
+
+**Criterio pedagógico:** el niño debe poder decir qué dedo utiliza, qué tecla pulsa y si necesita mantener Shift o AltGr. No se evalúa rapidez en esta etapa.
