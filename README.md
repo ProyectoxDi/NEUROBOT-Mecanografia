@@ -21,6 +21,11 @@ Se ofrecen Español Latinoamérica, Español España e English US. El motor mues
 - Lecciones completadas, racha actual y tecla con más errores.
 - El progreso se almacena localmente en el navegador. No hay cuenta ni sincronización.
 
+## Tutor adaptativo y objetivo diario
+- Las pistas de error se ajustan según la repetición de fallos en cada tecla: orientación inicial, refuerzo de dedo y recomendación de pausa.
+- Objetivo diario de 20 pulsaciones correctas, con barra de progreso y reinicio automático al cambiar de día local.
+- El objetivo y las estadísticas se guardan localmente; no se envían datos a un servidor.
+
 ## Accesibilidad y ergonomía
 - Controles con foco visible, etiquetas y mensajes de estado.
 - Instrucciones textuales que acompañan el teclado visual.
