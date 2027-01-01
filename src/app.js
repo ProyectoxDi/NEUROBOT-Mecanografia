@@ -1,202 +1,36 @@
-const Engine = window.NeurobotEngine;
-
-const lessons = {
-  home: {
-    title:"Conoce la fila central",tag:"LECCIÓN 01 · FUNDAMENTOS",
-    description:"La fila central es el punto de partida. Coloca los dedos con suavidad y practica sin mirar el teclado.",
-    steps:[
-      {key:"A",code:"KeyA",hint:"Meñique de la mano izquierda."},
-      {key:"S",code:"KeyS",hint:"Anular de la mano izquierda."},
-      {key:"D",code:"KeyD",hint:"Medio de la mano izquierda."},
-      {key:"F",code:"KeyF",hint:"Índice de la mano izquierda."},
-      {key:"J",code:"KeyJ",hint:"Índice de la mano derecha."},
-      {key:"K",code:"KeyK",hint:"Medio de la mano derecha."},
-      {key:"L",code:"KeyL",hint:"Anular de la mano derecha."},
-      {key:"Ñ",code:"Semicolon",hint:"Meñique de la mano derecha. La etiqueta depende de la distribución seleccionada."}
-    ]
-  },
-  shift: {
-    title:"La tecla Shift",tag:"LECCIÓN 02 · MODIFICADORES",
-    description:"Shift se mantiene pulsada mientras presionas otra tecla. Practicaremos la combinación real, no solo cada tecla por separado.",
-    steps:[
-      {key:"SHIFT",codes:["ShiftLeft","ShiftRight"],hint:"Pulsa una de las teclas Shift."},
-      {key:"A",code:"KeyA",modifiers:["SHIFT"],hint:"Mantén Shift y pulsa A al mismo tiempo."},
-      {key:"1",code:"Digit1",modifiers:["SHIFT"],hint:"Mantén Shift y pulsa la tecla física 1. El símbolo resultante depende de tu distribución."},
-      {key:"SHIFT",codes:["ShiftLeft","ShiftRight"],oppositeOfPrevious:"SHIFT",hint:"Practica Shift con la mano contraria a la que utilizaste en el primer paso."}
-    ]
-  },
-  alt: {
-    title:"La tecla Alt",tag:"LECCIÓN 03 · MODIFICADORES",
-    description:"Alt es una tecla modificadora. Practicaremos localizar sus dos posiciones. El navegador o el sistema pueden reservar algunos atajos.",
-    steps:[
-      {key:"ALT",codes:["AltLeft"],hint:"Pulsa Alt izquierdo. Si el navegador intercepta la tecla, prueba otro navegador."},
-      {key:"ALT",codes:["AltRight"],hint:"Pulsa Alt derecho. En algunos teclados se identifica como AltGr; la aplicación reconoce esa variante física."}
-    ]
-  }
+const Engine=window.NeurobotEngine;
+const lessons={
+home:{title:"Tu punto de partida",tag:"LECCIÓN 01 · PRIMER CONTACTO",description:"Empieza por la fila central: es la posición de descanso de tus dedos. No corras; busca cada tecla con calma.",intro:"Coloca suavemente los dedos sobre A S D F y J K L Ñ. Los índices descansan en F y J, que suelen tener una pequeña marca táctil.",steps:[{key:"A",code:"KeyA",finger:"Meñique izquierdo",hint:"Usa el meñique de la mano izquierda."},{key:"S",code:"KeyS",finger:"Anular izquierdo",hint:"Usa el dedo anular de la mano izquierda."},{key:"D",code:"KeyD",finger:"Medio izquierdo",hint:"Usa el dedo medio de la mano izquierda."},{key:"F",code:"KeyF",finger:"Índice izquierdo",hint:"Usa el índice izquierdo. Busca la pequeña marca de referencia."},{key:"J",code:"KeyJ",finger:"Índice derecho",hint:"Usa el índice derecho. Busca la pequeña marca de referencia."},{key:"K",code:"KeyK",finger:"Medio derecho",hint:"Usa el dedo medio de la mano derecha."},{key:"L",code:"KeyL",finger:"Anular derecho",hint:"Usa el dedo anular de la mano derecha."},{key:"Ñ",code:"Semicolon",finger:"Meñique derecho",hint:"Usa el meñique derecho. La etiqueta cambia según tu distribución."}]},
+fingers:{title:"Conoce tus dedos",tag:"LECCIÓN 02 · COLOCACIÓN",description:"Cada dedo tiene una zona de trabajo. Practica el alcance desde la fila central y vuelve a la posición de descanso.",intro:"Mantén las muñecas relajadas y evita apoyar todo el peso sobre ellas. Cada tecla se pulsa y se suelta con suavidad.",steps:[{key:"Q",code:"KeyQ",finger:"Meñique izquierdo",hint:"Alcanza Q con el meñique izquierdo y vuelve a A."},{key:"W",code:"KeyW",finger:"Anular izquierdo",hint:"Alcanza W con el anular izquierdo y vuelve a S."},{key:"E",code:"KeyE",finger:"Medio izquierdo",hint:"Alcanza E con el dedo medio izquierdo y vuelve a D."},{key:"R",code:"KeyR",finger:"Índice izquierdo",hint:"Alcanza R con el índice izquierdo y vuelve a F."},{key:"U",code:"KeyU",finger:"Índice derecho",hint:"Alcanza U con el índice derecho y vuelve a J."},{key:"I",code:"KeyI",finger:"Medio derecho",hint:"Alcanza I con el dedo medio derecho y vuelve a K."},{key:"O",code:"KeyO",finger:"Anular derecho",hint:"Alcanza O con el anular derecho y vuelve a L."},{key:"P",code:"KeyP",finger:"Meñique derecho",hint:"Alcanza P con el meñique derecho y vuelve a Ñ."},{key:"Z",code:"KeyZ",finger:"Meñique izquierdo",hint:"Alcanza Z con el meñique izquierdo."},{key:"M",code:"KeyM",finger:"Índice derecho",hint:"Alcanza M con el índice derecho."}]},
+shift:{title:"Mayúsculas y símbolos",tag:"LECCIÓN 03 · SHIFT",description:"Shift se mantiene pulsada mientras presionas otra tecla. Usa la mano contraria a la tecla que vas a escribir cuando sea cómodo.",intro:"Primero identifica Shift a ambos lados. Después practica combinaciones reales: el sistema comprueba que mantengas Shift.",steps:[{key:"SHIFT",codes:["ShiftLeft","ShiftRight"],finger:"Ambos meñiques",hint:"Localiza las dos teclas Shift y pulsa una."},{key:"A",code:"KeyA",modifiers:["SHIFT"],finger:"Meñique izquierdo + Shift",hint:"Mantén Shift pulsada y presiona A. Debes mantener ambas teclas."},{key:"1",code:"Digit1",modifiers:["SHIFT"],symbol:true,finger:"Dedo correspondiente + Shift",hint:"Mantén Shift y pulsa 1. En las distribuciones seleccionadas el resultado es !."},{key:"2",code:"Digit2",modifiers:["SHIFT"],symbol:true,finger:"Dedo correspondiente + Shift",hint:"Mantén Shift y pulsa 2. El símbolo cambia entre distribuciones."},{key:"SHIFT",codes:["ShiftLeft","ShiftRight"],oppositeOfPrevious:"SHIFT",finger:"Meñique contrario",hint:"Ahora usa la tecla Shift del lado contrario al que utilizaste al principio."}]},
+alt:{title:"La tecla Alt",tag:"LECCIÓN 04 · MODIFICADORES",description:"Alt es una tecla modificadora. La encontrarás junto a la barra espaciadora. El sistema operativo puede reservar algunos atajos.",intro:"Reconoce la posición izquierda y derecha de Alt. No necesitas memorizar atajos todavía.",steps:[{key:"ALT",codes:["AltLeft"],finger:"Dedo cómodo izquierdo",hint:"Pulsa Alt izquierdo. Si el navegador intercepta la tecla, prueba otro navegador."},{key:"ALT",codes:["AltRight"],finger:"Dedo cómodo derecho",hint:"Pulsa Alt derecho. En algunos teclados esta posición funciona como AltGr."}]},
+altgr:{title:"AltGr y caracteres especiales",tag:"LECCIÓN 05 · ALTGR",description:"AltGr permite escribir caracteres adicionales en algunas distribuciones. Su disponibilidad y los símbolos cambian según el teclado y el sistema.",intro:"Primero reconoce AltGr. Después intenta una combinación de ejemplo. Si tu teclado no produce ese símbolo, consulta el mapa impreso de tu distribución.",steps:[{key:"ALT",codes:["AltRight"],finger:"Dedo cómodo derecho",hint:"En muchos teclados españoles, Alt derecho actúa como AltGr."},{key:"Q",code:"KeyQ",modifiers:["ALTGR"],finger:"AltGr + Q",hint:"Mantén AltGr y pulsa Q. En muchas distribuciones latinoamericanas esta combinación escribe @.",layouts:["latam"],symbol:true},{key:"2",code:"Digit2",modifiers:["ALTGR"],finger:"AltGr + 2",hint:"Mantén AltGr y pulsa 2. En la distribución española suele escribir @.",layouts:["es"],symbol:true},{key:"E",code:"KeyE",modifiers:["ALTGR"],finger:"AltGr + E",hint:"Mantén AltGr y pulsa E. En algunas distribuciones españolas escribe €.",layouts:["latam","es"],symbol:true}]}
 };
-
-const keyboardRows = [
-  ["Digit1","Digit2","Digit3","Digit4","Digit5","Digit6","Digit7","Digit8","Digit9","Digit0"],
-  ["KeyQ","KeyW","KeyE","KeyR","KeyT","KeyY","KeyU","KeyI","KeyO","KeyP"],
-  ["KeyA","KeyS","KeyD","KeyF","KeyG","KeyH","KeyJ","KeyK","KeyL","Semicolon"],
-  ["KeyZ","KeyX","KeyC","KeyV","KeyB","KeyN","KeyM"],
-  ["ShiftLeft","ControlLeft","AltLeft","Space","AltRight","ControlRight","ShiftRight"]
-];
-
-function safeRead(key, fallback) {
-  try { const value = localStorage.getItem(key); return value === null ? fallback : value; }
-  catch (_) { return fallback; }
-}
-function safeWrite(key, value) {
-  try { localStorage.setItem(key, value); return true; }
-  catch (_) { return false; }
-}
-function readCompleted() {
-  try {
-    const value = JSON.parse(safeRead("neurobot-completed", "[]"));
-    return new Set(Array.isArray(value) ? value.filter(id => Object.hasOwn(lessons,id)) : []);
-  } catch (_) { return new Set(); }
-}
-const allowedLayouts = ["latam","es","us"];
-const storedLayout = safeRead("neurobot-layout","latam");
-const state = {
-  lesson:"home",index:0,finished:false,correct:0,attempts:0,lastShiftCode:null,
-  completed:readCompleted(),layout:allowedLayouts.includes(storedLayout)?storedLayout:"latam"
-};
-const $ = id => document.getElementById(id);
-const current = () => state.finished ? null : lessons[state.lesson].steps[state.index];
-const stepLabel = step => step.key === "Ñ" ? Engine.labelForCode(step.code,state.layout) : step.key;
-
-function renderKeyboard() {
-  const keyboard = $("keyboard");
-  keyboard.replaceChildren();
-  keyboardRows.forEach(row => {
-    const line = document.createElement("div");
-    line.className = "key-row";
-    row.forEach(code => {
-      const key = document.createElement("div");
-      const label = Engine.labelForCode(code,state.layout);
-      key.className = "key" + (["ShiftLeft","ShiftRight","ControlLeft","ControlRight","AltLeft","AltRight","Enter"].includes(code) ? " wide" : "") + (code === "Space" ? " space" : "");
-      key.textContent = label;
-      key.setAttribute("aria-hidden","true");
-      const step = current();
-      const targets = step ? (step.codes || [step.code].filter(Boolean)) : [];
-      if (targets.includes(code)) key.classList.add("target");
-      line.append(key);
-    });
-    keyboard.append(line);
-  });
-}
-
-function render() {
-  const lesson = lessons[state.lesson];
-  const step = current();
-  const percent = state.finished ? 100 : Math.round(state.index / lesson.steps.length * 100);
-  $("lesson-title").textContent = lesson.title;
-  $("lesson-tag").textContent = lesson.tag;
-  $("lesson-description").textContent = lesson.description;
-  $("lesson-count").textContent = `0${Object.keys(lessons).indexOf(state.lesson)+1} / 03`;
-  $("step-chip").textContent = state.finished ? "Completada" : `Paso ${state.index+1} de ${lesson.steps.length}`;
-  $("target-key").textContent = step ? stepLabel(step) : "✓";
-  $("target-hint").textContent = step ? step.hint : "Has terminado esta lección. Puedes repetirla o elegir otra.";
-  const instruction = $("instruction-text");
-  instruction.replaceChildren();
-  if (state.finished) {
-    instruction.textContent = "¡Excelente trabajo! Has completado esta lección.";
-  } else {
-    instruction.append(document.createTextNode("Pulsa "));
-    const strong = document.createElement("strong");
-    strong.textContent = stepLabel(step);
-    instruction.append(strong);
-    if (step.modifiers?.includes("SHIFT")) instruction.append(document.createTextNode(" mientras mantienes Shift."));
-    else instruction.append(document.createTextNode(" en tu teclado."));
-  }
-  $("progress-text").textContent = `${percent}%`;
-  $("progress-bar").style.width = `${percent}%`;
-  $("progress-bar").parentElement.setAttribute("aria-valuenow",String(percent));
-  const homeLabel = document.querySelector('[data-lesson="home"] small');
-  homeLabel.textContent = state.layout === "us" ? "Encuentra las teclas A S D F J K L ;" : "Encuentra las teclas A S D F J K L Ñ";
-  document.querySelectorAll(".lesson-item").forEach(button => {
-    const active = button.dataset.lesson === state.lesson;
-    button.classList.toggle("active",active);
-    button.setAttribute("aria-current",active ? "step" : "false");
-    button.querySelector(".lesson-status").textContent = state.completed.has(button.dataset.lesson) ? "✓" : active ? "●" : "○";
-  });
-  renderKeyboard();
-  renderStats();
-}
-function renderStats() {
-  $("stat-keys").textContent = state.correct;
-  $("stat-accuracy").textContent = state.attempts ? `${Math.round(state.correct/state.attempts*100)}%` : "—";
-  $("stat-sessions").textContent = state.completed.size;
-}
-function feedback(message,type="") {
-  const element = $("feedback");
-  element.textContent = message;
-  element.className = `feedback ${type}`;
-}
-function completeLesson() {
-  state.finished = true;
-  state.completed.add(state.lesson);
-  safeWrite("neurobot-completed",JSON.stringify([...state.completed]));
-  feedback("¡Lección completada! El progreso llegó al 100%. Puedes elegir otra lección o repetir esta.","good");
-}
-function advance() {
-  const lesson = lessons[state.lesson];
-  if (state.index >= lesson.steps.length - 1) completeLesson();
-  else {
-    state.index += 1;
-    feedback("¡Muy bien! Continúa con el siguiente paso.","good");
-  }
-  render();
-}
-function handleKeydown(event) {
-  if (state.finished || event.repeat || event.isComposing) return;
-  const step = current();
-  if (!step) return;
-  // Al preparar una combinación, la pulsación inicial del modificador no cuenta como error.
-  if (step.modifiers?.includes("SHIFT") && (event.code === "ShiftLeft" || event.code === "ShiftRight")) return;
-  if (step.modifiers?.includes("ALT") && (event.code === "AltLeft" || event.code === "AltRight")) return;
-  const correct = (step.codes || [step.code].filter(Boolean)).length
-    ? Engine.matches(event,step,{previousModifierCode:state.lastShiftCode})
-    : false;
-  state.attempts += 1;
-  if (correct) {
-    if (step.key === "SHIFT") state.lastShiftCode = event.code;
-    if (event.code === "Space" || step.key === "ALT") event.preventDefault();
-    state.correct += 1;
-    advance();
-  } else {
-    feedback(`Esa no es la tecla esperada. Busca ${stepLabel(step)} y vuelve a intentarlo.`,"bad");
-    renderStats();
-  }
-}
-
-document.addEventListener("keydown",handleKeydown);
-document.querySelectorAll(".lesson-item").forEach(button => {
-  button.addEventListener("click",() => {
-    state.lesson = button.dataset.lesson;
-    state.index = 0;
-    state.finished = false;
-    state.lastShiftCode = null;
-    feedback("Lección seleccionada. Sigue la indicación para comenzar.");
-    render();
-  });
-});
-$("restart-button").addEventListener("click",() => {
-  state.index = 0;
-  state.finished = false;
-  state.lastShiftCode = null;
-  feedback("Lección reiniciada. Empezamos de nuevo.");
-  render();
-});
-$("layout-select").value = state.layout;
-$("layout-select").addEventListener("change",event => {
-  const nextLayout = event.target.value;
-  if (!allowedLayouts.includes(nextLayout)) return;
-  state.layout = nextLayout;
-  safeWrite("neurobot-layout",state.layout);
-  feedback("Distribución visual actualizada. La práctica usa la posición física de las teclas; verifica que coincida con tu teclado real.");
-  render();
-});
+const rows=[["Backquote","Digit1","Digit2","Digit3","Digit4","Digit5","Digit6","Digit7","Digit8","Digit9","Digit0","Minus","Equal","Backspace"],["Tab","KeyQ","KeyW","KeyE","KeyR","KeyT","KeyY","KeyU","KeyI","KeyO","KeyP","BracketLeft","BracketRight","Backslash"],["KeyA","KeyS","KeyD","KeyF","KeyG","KeyH","KeyJ","KeyK","KeyL","Semicolon","Quote","Enter"],["ShiftLeft","KeyZ","KeyX","KeyC","KeyV","KeyB","KeyN","KeyM","Comma","Period","Slash","IntlBackslash","ShiftRight"],["ControlLeft","AltLeft","Space","AltRight","ControlRight"]];
+const layouts=["latam","es","us"],storageKey="neurobot-learning-v2";
+function read(key,fallback){try{const v=localStorage.getItem(key);return v===null?fallback:v;}catch(_){return fallback;}}
+function write(key,value){try{localStorage.setItem(key,value);return true;}catch(_){return false;}}
+function load(){try{const v=JSON.parse(read(storageKey,"{}"));return{completed:Array.isArray(v.completed)?v.completed.filter(x=>Object.hasOwn(lessons,x)):[],totalCorrect:Number.isFinite(v.totalCorrect)?v.totalCorrect:0,totalAttempts:Number.isFinite(v.totalAttempts)?v.totalAttempts:0,keyErrors:v.keyErrors&&typeof v.keyErrors==="object"?v.keyErrors:{},bestStreak:Number.isFinite(v.bestStreak)?v.bestStreak:0};}catch(_){return{completed:[],totalCorrect:0,totalAttempts:0,keyErrors:{},bestStreak:0};}}
+const saved=load(),oldLayout=read("neurobot-layout","latam");
+const state={lesson:"home",index:0,finished:false,correct:0,attempts:0,lastShiftCode:null,streak:0,startedAt:Date.now(),layout:layouts.includes(oldLayout)?oldLayout:"latam",...saved};state.completed=new Set(state.completed);
+const $=id=>document.getElementById(id);
+const steps=()=>lessons[state.lesson].steps.filter(s=>!s.layouts||s.layouts.includes(state.layout));
+const current=()=>state.finished?null:steps()[state.index]||null;
+function label(s){if(!s)return"✓";if(s.key==="ALT")return s.codes?.[0]==="AltRight"?"ALTGR":"ALT";if(s.symbol&&s.modifiers?.includes("SHIFT"))return Engine.shiftedLabel(s.code,state.layout);return s.key==="Ñ"?Engine.labelForCode(s.code,state.layout):s.key;}
+function target(s){if(!s)return"✓";if(s.key==="ALT")return s.codes?.[0]==="AltRight"?"ALTGR":"ALT";if(s.modifiers?.includes("SHIFT"))return"SHIFT + "+s.key;if(s.modifiers?.includes("ALTGR"))return"ALTGR + "+s.key;return label(s);}
+function renderKeyboard(){const el=$("keyboard");el.replaceChildren();const s=current(),codes=s?(s.codes||[s.code].filter(Boolean)):[];rows.forEach(row=>{const line=document.createElement("div");line.className="key-row";row.forEach(code=>{const key=document.createElement("div");key.className="key"+(["ShiftLeft","ShiftRight","ControlLeft","ControlRight","AltLeft","AltRight","Backspace","Enter","Tab"].includes(code)?" wide":"")+(code==="Space"?" space":"");key.textContent=Engine.labelForCode(code,state.layout);key.setAttribute("aria-hidden","true");if(codes.includes(code))key.classList.add("target");line.append(key);});el.append(line);});}
+function weak(){const a=Object.entries(state.keyErrors).sort((x,y)=>y[1]-x[1]);return a.length?a[0][0]:"—";}
+function renderStats(){const accuracy=state.totalAttempts?Math.round(state.totalCorrect/state.totalAttempts*100):null;const mins=Math.max((Date.now()-state.startedAt)/60000,1/60);$("stat-keys").textContent=state.totalCorrect;$("stat-accuracy").textContent=accuracy===null?"—":accuracy+"%";$("stat-sessions").textContent=state.completed.size;$("stat-speed").textContent=Math.round(state.correct/mins);$("stat-errors").textContent=weak();$("stat-streak").textContent=state.streak;}
+function persist(){write(storageKey,JSON.stringify({completed:[...state.completed],totalCorrect:state.totalCorrect,totalAttempts:state.totalAttempts,keyErrors:state.keyErrors,bestStreak:state.bestStreak}));}
+function render(){const lesson=lessons[state.lesson],list=steps(),s=current(),pct=state.finished?100:Math.round(state.index/Math.max(list.length,1)*100);$("lesson-title").textContent=lesson.title;$("lesson-tag").textContent=lesson.tag;$("lesson-description").textContent=lesson.description;$("lesson-intro").textContent=lesson.intro;$("lesson-count").textContent="0"+(Object.keys(lessons).indexOf(state.lesson)+1)+" / 05";$("step-chip").textContent=state.finished?"Completada":"Paso "+(state.index+1)+" de "+list.length;$("target-key").textContent=target(s);$("target-hint").textContent=s?(s.finger?s.finger+" · ":"")+s.hint:"Has terminado. Puedes repetir esta lección o elegir otra.";$("instruction-text").textContent=state.finished?"¡Excelente! Has completado esta lección.":s.modifiers?.includes("SHIFT")?"Mantén Shift pulsada y presiona la tecla indicada.":s.modifiers?.includes("ALTGR")?"Mantén AltGr pulsada y presiona la tecla indicada.":"Pulsa "+target(s)+" en tu teclado.";$("progress-text").textContent=pct+"%";$("progress-bar").style.width=pct+"%";$("progress-bar").parentElement.setAttribute("aria-valuenow",String(pct));$("lesson-list").querySelectorAll(".lesson-item").forEach(b=>{const active=b.dataset.lesson===state.lesson;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");b.querySelector(".lesson-status").textContent=state.completed.has(b.dataset.lesson)?"✓":active?"●":"○";});$("lesson-list").querySelector('[data-lesson="home"] small').textContent=state.layout==="us"?"Fila central: A S D F J K L ;":"Fila central: A S D F J K L Ñ";$("layout-note").textContent=state.layout==="us"?"US: la posición Semicolon muestra ;.":"Teclado español: Semicolon suele mostrar Ñ.";renderKeyboard();renderStats();}
+function feedback(msg,type=""){$("feedback").textContent=msg;$("feedback").className="feedback "+type;}
+function complete(){state.finished=true;state.completed.add(state.lesson);persist();feedback("¡Lección completada! Has alcanzado el 100 %. El progreso queda guardado en este dispositivo.","good");}
+function advance(){const list=steps();if(state.index>=list.length-1)complete();else{state.index++;feedback("¡Bien hecho! Suelta las teclas y continúa con el siguiente paso.","good");}render();}
+function onKey(event){if(state.finished||event.repeat||event.isComposing)return;const s=current();if(!s)return;if(s.modifiers?.includes("SHIFT")&&(event.code==="ShiftLeft"||event.code==="ShiftRight"))return;if(s.modifiers?.includes("ALTGR")&&event.code==="AltRight")return;const expected=s.codes||[s.code].filter(Boolean);const ok=expected.length?Engine.matches(event,s,{previousModifierCode:state.lastShiftCode}):false;state.attempts++;state.totalAttempts++;if(ok){state.correct++;state.totalCorrect++;state.streak++;state.bestStreak=Math.max(state.bestStreak,state.streak);if(s.key==="SHIFT")state.lastShiftCode=event.code;if(s.key==="ALT"||s.code==="Space")event.preventDefault();feedback("¡Correcto! Buena pulsación. Continúa a tu ritmo.","good");persist();advance();}else{state.streak=0;const k=label(s);state.keyErrors[k]=(state.keyErrors[k]||0)+1;feedback("Todavía no. La combinación esperada es "+target(s)+". Prueba despacio.","bad");persist();renderStats();}}
+function select(id){if(!lessons[id])return;state.lesson=id;state.index=0;state.finished=false;state.lastShiftCode=null;state.streak=0;state.startedAt=Date.now();feedback("Lección seleccionada. Lee la indicación y comienza cuando estés listo.");render();}
+document.addEventListener("keydown",onKey);
+$("lesson-list").addEventListener("click",e=>{const b=e.target.closest("[data-lesson]");if(b)select(b.dataset.lesson);});
+$("restart-button").addEventListener("click",()=>{state.index=0;state.finished=false;state.lastShiftCode=null;state.streak=0;state.correct=0;state.attempts=0;state.startedAt=Date.now();feedback("Lección reiniciada. Puedes practicar sin prisa.");render();});
+$("layout-select").value=state.layout;$("layout-select").addEventListener("change",e=>{const v=e.target.value;if(!layouts.includes(v))return;state.layout=v;state.index=0;state.finished=false;state.lastShiftCode=null;state.startedAt=Date.now();write("neurobot-layout",v);feedback("Distribución actualizada. El ejercicio se reinició para evitar mezclar posiciones.");render();});
+$("help-button").addEventListener("click",()=>{$("help-panel").hidden=!$("help-panel").hidden;$("help-button").setAttribute("aria-expanded",String(!$("help-panel").hidden));});
 render();
