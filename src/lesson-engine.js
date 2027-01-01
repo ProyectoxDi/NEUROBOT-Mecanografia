@@ -31,7 +31,7 @@
     if (!event || !step) return false;
     const code = event.code || "";
     if (step.key === "SHIFT") return code === "ShiftLeft" || code === "ShiftRight";
-    if (step.key === "ALT") return (code === "AltLeft" || code === "AltRight") && event.key === "Alt";
+    if (step.key === "ALT") return code === "AltLeft" ? event.key === "Alt" : code === "AltRight" && (event.key === "Alt" || event.key === "AltGraph");
     if (step.code && code !== step.code) return false;
     const modifiers = step.modifiers || [];
     if (modifiers.includes("SHIFT") && !event.shiftKey) return false;
