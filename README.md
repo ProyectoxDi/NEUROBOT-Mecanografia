@@ -3,17 +3,20 @@
 Plataforma educativa de mecanografía para principiantes absolutos, estudiantes y adultos. Aplicación web estática, sin frameworks ni dependencias externas.
 
 ## Estado
-MVP ampliado en `develop`: cinco rutas introductorias, teclado visual, distribución seleccionable y métricas locales. Pendiente de validación manual con personas principiantes y teclados físicos.
+MVP ampliado en `develop`: ocho lecciones progresivas, teclado visual con símbolos alternativos, distribución seleccionable y métricas locales. Pendiente de validación manual con personas principiantes y teclados físicos.
 
 ## Aprendizaje incluido
 1. Primera fila: ubicación de la fila central y dedo recomendado.
 2. Conoce tus dedos: alcance de la fila superior e inferior.
 3. Mayúsculas y símbolos: combinaciones reales con Shift y símbolos de ejemplo.
 4. La tecla Alt: reconocimiento de Alt izquierdo y derecho.
-5. AltGr: combinaciones de ejemplo según distribución.
+5. Alt y AltGr: reconocimiento de ambos modificadores y su diferencia.
+6. Símbolos con AltGr: práctica de caracteres adicionales disponibles en la distribución.
+7. Símbolos del teclado: signos principales y combinaciones con Shift para las distribuciones LATAM, España y US.
+8. Primeras palabras: práctica de texto corto con guía letra por letra.
 
 ## Distribuciones
-Se ofrecen Español Latinoamérica, Español España e English US. El motor muestra etiquetas para teclas comunes y algunos símbolos Shift. Las variantes regionales, teclados ISO/ANSI, teclas muertas y asignaciones personalizadas pueden diferir; el mapa es una guía y no una garantía universal de salida de caracteres.
+Se ofrecen Español Latinoamérica, Español España e English US. El teclado visual muestra el símbolo principal y, cuando está definido, los símbolos con Shift y AltGr. La práctica de símbolos se genera según la distribución seleccionada. Las variantes regionales, teclados ISO/ANSI, teclas muertas y asignaciones personalizadas pueden diferir; el mapa es una guía y no una garantía universal de salida de caracteres.
 
 ## Evaluación
 - Precisión acumulada: pulsaciones correctas / intentos.
@@ -35,7 +38,9 @@ Se ofrecen Español Latinoamérica, Español España e English US. El motor mues
 
 ## Limitaciones técnicas
 - Alt y AltGr pueden ser interceptados o reportados de forma diferente por navegador, sistema operativo y teclado.
-- AltGr se valida mediante `getModifierState("AltGraph")`; las combinaciones de ejemplo no son universales.
+- AltGr se valida mediante `getModifierState("AltGraph")`; las combinaciones disponibles dependen del teclado físico, el sistema operativo y la distribución activa.
+- La tecla Alt izquierda se enseña como modificador independiente; no se fuerzan atajos del sistema operativo para evitar cambiar ventanas o abrir menús accidentalmente.
+- La fila numérica superior se practica del 1 al 0, asignando cada tecla a un dedo recomendado.
 - Los eventos de teclado de una sola tecla no sustituyen ejercicios de texto corrido ni permiten calcular WPM de forma válida.
 - Las métricas y el progreso residen en el dispositivo y pueden borrarse al limpiar los datos del navegador.
 
