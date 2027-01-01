@@ -172,3 +172,35 @@ body[data-theme="dark"] .key-alternates{color:#a9bfd5}
 .keyboard-main .key-row:nth-child(5){padding-inline:5%}
 .keyboard.layout-iso .key[data-code="Enter"]{min-height:clamp(34px,3.3vw,46px)}
 @media(max-width:700px){.keyboard-main .key-row:nth-child(2){padding-inline:2% 1%}.keyboard-main .key-row:nth-child(3){padding-inline:4% 1%}.keyboard-main .key-row:nth-child(4){padding-inline:1% 2%}.keyboard-main .key-row:nth-child(5){padding-inline:4%}}
+
+/* Resultado de mecanografía y filtros ubicados junto al teclado. */
+.typing-result{text-align:center;margin:0 0 15px;width:100%}
+.typing-result-heading{justify-content:center;position:relative}
+.typing-result-heading .clear-typed{position:absolute;right:0}
+.typed-output{min-height:54px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1px;text-align:center}
+.typed-output.is-empty{display:grid;place-items:center}
+.typed-char{display:inline-block;min-width:.62em;padding:0 1px;border-radius:4px}
+.typed-char.is-correct{color:#8cebdd}
+.typed-char.is-wrong{color:#ffd0cb;background:#612d32;text-decoration:underline;text-decoration-thickness:2px}
+.typed-output.has-error{border-color:#ef8178;box-shadow:0 0 0 2px #ef817825}
+.typed-output.has-error:not(.is-empty):after{content:"Hay una tecla incorrecta. Corrige con Retroceso.";flex-basis:100%;font:600 11px/1.4 system-ui,sans-serif;color:#ffaaa2;margin-top:5px;background:none;width:auto;height:auto;animation:none}
+.typed-output:not(.is-empty):not(.has-error):after{content:"";display:inline-block;width:2px;height:1em;margin-left:3px;vertical-align:-.12em;background:#83eadb;animation:typed-caret 1s steps(2,start) infinite}
+.keyboard-filters{display:flex;justify-content:center;align-items:end;gap:12px;flex-wrap:wrap;margin:13px auto 0;padding-top:12px;border-top:1px solid #34465f}
+.keyboard-filters label{display:grid;gap:6px;min-width:min(230px,100%);color:#a9bad0;font-size:10px;font-weight:750;letter-spacing:.03em}
+.keyboard-filters select{width:100%;min-width:220px}
+.key[data-code="CapsLock"]{flex:1.8 1 0}
+.key[data-code="MetaLeft"],.key[data-code="MetaRight"]{flex:1.2 1 0}
+/* ISO (LATAM/España): tecla adicional a la izquierda de Z y Enter alto. ANSI (US): tecla extra al final de la fila superior. */
+.keyboard.layout-iso .key[data-code="Enter"]{height:calc(2 * clamp(31px,3vw,42px) + 5px);margin-bottom:calc(-1 * (clamp(31px,3vw,42px) + 5px));transform:translateY(-50%);z-index:2}
+.keyboard.layout-ansi .key[data-code="Enter"]{height:clamp(31px,3vw,42px);margin:0;transform:none}
+.keyboard.layout-ansi .key[data-code="Backslash"]{flex:1.35 1 0}
+.keyboard.layout-ansi .key[data-code="IntlBackslash"]{display:none}
+body[data-theme="dark"] .keyboard-filters{border-color:#34465f}
+body[data-theme="dark"] .keyboard-filters label{color:#a9bad0}
+body[data-theme="light"] .typed-char.is-correct{color:#08796e}
+body[data-theme="light"] .typed-char.is-wrong{color:#9f211b;background:#ffe2df}
+body[data-theme="light"] .typed-output.has-error{border-color:#bd3932}
+body[data-theme="light"] .typed-output.has-error:not(.is-empty):after{color:#a52e27}
+body[data-theme="light"] .keyboard-filters{border-color:#cbd8e5}
+body[data-theme="light"] .keyboard-filters label{color:#40566d}
+@media(max-width:600px){.keyboard-filters{display:grid;grid-template-columns:1fr;gap:9px}.keyboard-filters select{min-width:0}.typing-result-heading .clear-typed{position:static}.typing-result-heading{justify-content:space-between}.typing-result{padding:11px}.typed-output{min-height:52px}}
