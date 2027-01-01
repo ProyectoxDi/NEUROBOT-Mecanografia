@@ -67,3 +67,13 @@ No avanzar a las siguientes fases como si la validación estuviera cerrada mient
 4. Confirmar que los estados de letra pendiente, actual y completada se distinguen también mediante forma/posición, no solo color.
 5. Activar la preferencia de reducir movimiento del sistema y verificar que las animaciones se desactivan sin perder las indicaciones.
 6. Repetir en móvil y escritorio, comprobando que la guía de manos y las palabras no producen desplazamiento horizontal.
+
+
+## 7. Tutor adaptativo y objetivo diario
+
+1. Provocar un error una vez y confirmar que la pista inicial recuerda el dedo o la preparación indicada.
+2. Repetir el error en la misma tecla y confirmar que la orientación cambia y no se limita a repetir el mismo mensaje.
+3. Repetir hasta cinco fallos y comprobar que aparece una recomendación de pausa y retorno a la posición de descanso.
+4. Completar pulsaciones correctas y verificar que el objetivo diario aumenta de 1 en 1 hasta 20.
+5. Recargar la página y confirmar que el avance diario persiste; cambiar la fecha del sistema o probar tras medianoche para confirmar el reinicio diario.
+6. Verificar que el objetivo no se presenta como una racha de días ni como un logro pedagógico: solo cuenta pulsaciones correctas.
