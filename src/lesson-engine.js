@@ -62,6 +62,16 @@
     const base = labelForCode(code, selected);
     return /^Key[A-Z]$/.test(code) ? base.toUpperCase() : base;
   }
+  const ALTGR = {
+    latam: {KeyQ:"@",KeyE:"€",BracketLeft:"[",BracketRight:"]",Backslash:"}"},
+    es: {Digit2:"@",KeyE:"€",BracketLeft:"[",BracketRight:"]",Backslash:"}"},
+    us: {}
+  };
+  function altGrLabel(code, layout = "latam") {
+    const selected = validLayout(layout);
+    return ALTGR[selected][code] ?? "";
+  }
+
   function isAltGraph(event) {
     try {
       return Boolean(event.getModifierState && event.getModifierState("AltGraph"));
@@ -92,5 +102,5 @@
     return Boolean(step.code && code === step.code);
   }
 
-  return { labelForCode, shiftedLabel, matches, isAltGraph };
+  return { labelForCode, shiftedLabel, altGrLabel, matches, isAltGraph };
 });
