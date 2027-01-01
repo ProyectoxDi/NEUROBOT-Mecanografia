@@ -4,7 +4,7 @@ Plataforma educativa de mecanografía para principiantes absolutos, estudiantes 
 Aplicación web estática, sin frameworks ni dependencias de pago.
 
 ## Estado
-**MVP en auditoría funcional — correcciones iniciales en la rama `develop`.**
+**MVP en corrección y validación — cambios de auditoría en `develop`.**
 
 ## Funcionalidades
 - Selector de distribución Español Latinoamérica, Español España y English US.
@@ -22,6 +22,8 @@ Abre `index.html` en un navegador moderno, o inicia un servidor local:
 ## Pruebas automatizadas
 Requiere Node.js 18 o superior. Ejecuta:
 `node --test`
+
+GitHub Actions ejecuta esta suite automáticamente en cada push y pull request hacia `main` o `develop`.
 
 ## Estructura
 ```text
