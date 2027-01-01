@@ -71,3 +71,58 @@ body[data-theme="light"] button:focus-visible,body[data-theme="light"] select:fo
 body[data-theme="light"] .theme-toggle{background:#fff;color:#273e55;border-color:#c3d1e0;box-shadow:0 2px 7px #24364b18}
 body[data-theme="dark"] .theme-toggle{background:#1b2b3e;color:#f2f6fb;border-color:#40536b}
 @media(max-width:600px){.typing-result{padding:12px;margin-bottom:14px}.typed-output{min-height:54px;max-height:120px}.theme-toggle{width:36px;height:36px;font-size:19px}}
+
+/* Distribución compacta: aprovecha el ancho disponible y reduce márgenes laterales. */
+.page{width:min(100%,1600px);max-width:none;margin-inline:auto;padding:clamp(14px,2vw,28px) clamp(12px,2.1vw,34px) 26px}
+.topbar{padding-inline:clamp(14px,2.1vw,34px)}
+.typing-result{width:100%;margin:0 0 18px;padding:13px 16px}
+.typed-output{min-height:58px;max-height:132px;overflow:auto}
+.workspace{grid-template-columns:minmax(230px,265px) minmax(0,1fr);gap:14px}
+.practice-panel{min-width:0;padding:22px clamp(13px,1.8vw,24px)}
+.keyboard-wrap{padding:12px;overflow:hidden}
+.keyboard{width:100%;max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) minmax(148px,19%);align-items:end;gap:12px}
+.keyboard-main{min-width:0;display:grid;gap:5px}
+.keyboard-numpad{display:grid;gap:5px;align-self:end}
+.key-row{display:flex;justify-content:center;gap:clamp(2px,.28vw,4px);min-width:0}
+.key{height:clamp(31px,3vw,42px);min-width:0;flex:1 1 0;padding:2px 3px;font-size:clamp(8px,.72vw,11px);position:relative;line-height:1.1}
+.key.wide{flex:1.45 1 0;min-width:0}
+.key.space{flex:5 1 0;min-width:0}
+.key .key-main{display:block;text-align:center}
+.key-alternates{display:block;font-size:clamp(5px,.48vw,7px);font-weight:500;line-height:1.1;white-space:normal;text-align:center;overflow-wrap:anywhere}
+.keyboard-numpad .key{min-height:clamp(31px,3vw,42px)}
+.keyboard-numpad .num-zero{flex:2 1 0}
+.keyboard-numpad .num-enter{min-height:calc(clamp(31px,3vw,42px)*2 + 5px)}
+/* Contraste reforzado y consistente en ambos temas. */
+:root{color-scheme:dark}
+body[data-theme="light"]{color-scheme:light}
+body[data-theme="light"] .lesson-panel,body[data-theme="light"] .practice-panel{background:#fff;border-color:#d5e0eb;box-shadow:0 5px 18px #23384d0b}
+body[data-theme="light"] .lesson-item{color:#263b50}
+body[data-theme="light"] .lesson-item.active{background:#e8f2fb;border-color:#b9cee2}
+body[data-theme="light"] .lesson-item small,body[data-theme="light"] .tip-card p{color:#52677d}
+body[data-theme="light"] .tip-card{background:#f0f5fa;border:1px solid #dce5ee}
+body[data-theme="light"] .lesson-description{color:#4b6076}
+body[data-theme="light"] .lesson-intro{background:#edf5f8;color:#334d63;border-left-color:#168d80}
+body[data-theme="light"] .instruction{background:#edf4f8;border-color:#d4e1eb;color:#304a61}
+body[data-theme="light"] .target-label,body[data-theme="light"] .keyboard-caption{color:#52677e}
+body[data-theme="light"] .target-key{background:linear-gradient(145deg,#e2f5f1,#e8f1fb);color:#075f57;border-color:#168d80}
+body[data-theme="light"] .keyboard-wrap{background:#f1f5f9;border-color:#d4e0ea}
+body[data-theme="light"] .key{background:linear-gradient(145deg,#fff,#e9eff5);border-color:#c6d3df;color:#263d53;box-shadow:0 2px 0 #c5d1dc}
+body[data-theme="light"] .key.target{background:#c9eee8;border-color:#08796e;color:#064f49;box-shadow:0 0 0 2px #08796e30}
+body[data-theme="light"] .key-alternates{color:#4a6178}
+body[data-theme="light"] .finger-guide{background:#f1f6fa;border-color:#d4e0ea}
+body[data-theme="light"] .hand-guide{background:#fff;border-color:#d6e1eb}
+body[data-theme="light"] .finger{color:#536a80}
+body[data-theme="light"] .word-guide{background:#f2f6fa;border-color:#d5e0ea}
+body[data-theme="light"] .help-panel{background:#f2f6fa;border-color:#d5e0ea;color:#344b62}
+body[data-theme="light"] .stats>div{background:#fff;border-color:#d5e0eb}
+body[data-theme="light"] .stats small{color:#52677e}
+body[data-theme="light"] .daily-goal{background:#fff;border-color:#d5e0eb}
+body[data-theme="light"] .daily-goal p{color:#52677e}
+body[data-theme="light"] .feedback{color:#52677e}
+body[data-theme="light"] .feedback.good{color:#087456}
+body[data-theme="light"] .feedback.bad{color:#a52e27}
+body[data-theme="light"] .secondary-button,body[data-theme="light"] .help-button{background:#fff;color:#344b63;border-color:#c5d2e0}
+body[data-theme="light"] footer{color:#52677e}
+@media(max-width:1050px){.workspace{grid-template-columns:1fr}.keyboard{grid-template-columns:minmax(0,1fr) minmax(130px,19%)}}
+@media(max-width:700px){.page{padding:16px 10px 20px}.keyboard-wrap{padding:8px 5px}.keyboard{grid-template-columns:minmax(0,1fr) minmax(88px,20%);gap:5px}.key{height:27px;padding:1px;font-size:7px}.key.wide{flex:1.3 1 0}.key-alternates{font-size:5px}.keyboard-main,.keyboard-numpad{gap:3px}.key-row{gap:2px}.keyboard-numpad .num-enter{min-height:57px}.typing-result{padding:11px}.practice-panel{padding:16px 10px}}
+@media(max-width:420px){.keyboard{grid-template-columns:minmax(0,1fr) 82px;gap:4px}.keyboard-numpad .key{font-size:6px}.key{font-size:6px}.key-alternates{font-size:4px}.keyboard-wrap{padding:7px 3px}}
