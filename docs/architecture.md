@@ -10,7 +10,7 @@
 ## Decisiones de la fase 2
 - Se usa `KeyboardEvent.code` para identificar la posición física y evitar que Shift cambie la identidad de la tecla base.
 - Las lecciones Shift requieren `shiftKey` en la tecla objetivo. La pulsación inicial de Shift no se contabiliza como error.
-- Alt izquierdo y derecho se validan por separado. AltGr no se considera equivalente a Alt.
+- Alt izquierdo y derecho se validan por separado. En la posición derecha se admite el evento AltGraph, usado por algunos teclados como AltGr; no se confunde con AltGraph en la posición izquierda.
 - La lección tiene un estado terminal: al completarse alcanza 100 % y deja de aceptar pulsaciones.
 - Se ignoran eventos repetidos (`event.repeat`) y composición de texto.
 - Lectura y escritura de LocalStorage están protegidas ante datos corruptos o almacenamiento bloqueado.
