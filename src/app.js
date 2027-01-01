@@ -22,7 +22,7 @@ const lessons = {
       {key:"SHIFT",codes:["ShiftLeft","ShiftRight"],hint:"Pulsa una de las teclas Shift."},
       {key:"A",code:"KeyA",modifiers:["SHIFT"],hint:"Mantén Shift y pulsa A al mismo tiempo."},
       {key:"1",code:"Digit1",modifiers:["SHIFT"],hint:"Mantén Shift y pulsa la tecla física 1. El símbolo resultante depende de tu distribución."},
-      {key:"SHIFT",codes:["ShiftLeft","ShiftRight"],hint:"Practica Shift con la otra mano."}
+      {key:"SHIFT",codes:["ShiftLeft","ShiftRight"],oppositeOfPrevious:"SHIFT",hint:"Practica Shift con la mano contraria a la que utilizaste en el primer paso."}
     ]
   },
   alt: {
@@ -60,7 +60,7 @@ function readCompleted() {
 const allowedLayouts = ["latam","es","us"];
 const storedLayout = safeRead("neurobot-layout","latam");
 const state = {
-  lesson:"home",index:0,finished:false,correct:0,attempts:0,
+  lesson:"home",index:0,finished:false,correct:0,attempts:0,lastShiftCode:null,
   completed:readCompleted(),layout:allowedLayouts.includes(storedLayout)?storedLayout:"latam"
 };
 const $ = id => document.getElementById(id);
@@ -159,9 +159,11 @@ function handleKeydown(event) {
   if (step.modifiers?.includes("ALT") && (event.code === "AltLeft" || event.code === "AltRight")) return;
   const correct = (step.codes || [step.code].filter(Boolean)).length
     ? Engine.matches(event,step)
+    ? Engine.matches(event,step,{previousModifierCode:state.lastShiftCode})
     : false;
   state.attempts += 1;
   if (correct) {
+    if (step.key === "SHIFT") state.lastShiftCode = event.code;
     if (event.code === "Space" || step.key === "ALT") event.preventDefault();
     state.correct += 1;
     advance();
@@ -177,6 +179,7 @@ document.querySelectorAll(".lesson-item").forEach(button => {
     state.lesson = button.dataset.lesson;
     state.index = 0;
     state.finished = false;
+    state.lastShiftCode = null;
     feedback("Lección seleccionada. Sigue la indicación para comenzar.");
     render();
   });
@@ -184,6 +187,7 @@ document.querySelectorAll(".lesson-item").forEach(button => {
 $("restart-button").addEventListener("click",() => {
   state.index = 0;
   state.finished = false;
+  state.lastShiftCode = null;
   feedback("Lección reiniciada. Empezamos de nuevo.");
   render();
 });
