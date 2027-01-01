@@ -1,53 +1,106 @@
-const Engine=window.NeurobotEngine;
-const lessons={
-home:{title:"Tu punto de partida",tag:"LECCIÓN 01 · PRIMER CONTACTO",description:"Empieza por la fila central: es la posición de descanso de tus dedos. No corras; busca cada tecla con calma.",intro:"Coloca suavemente los dedos sobre A S D F y J K L Ñ. Los índices descansan en F y J, que suelen tener una pequeña marca táctil.",steps:[{key:"A",code:"KeyA",finger:"Meñique izquierdo",hint:"Usa el meñique de la mano izquierda."},{key:"S",code:"KeyS",finger:"Anular izquierdo",hint:"Usa el dedo anular de la mano izquierda."},{key:"D",code:"KeyD",finger:"Medio izquierdo",hint:"Usa el dedo medio de la mano izquierda."},{key:"F",code:"KeyF",finger:"Índice izquierdo",hint:"Usa el índice izquierdo. Busca la pequeña marca de referencia."},{key:"J",code:"KeyJ",finger:"Índice derecho",hint:"Usa el índice derecho. Busca la pequeña marca de referencia."},{key:"K",code:"KeyK",finger:"Medio derecho",hint:"Usa el dedo medio de la mano derecha."},{key:"L",code:"KeyL",finger:"Anular derecho",hint:"Usa el dedo anular de la mano derecha."},{key:"Ñ",code:"Semicolon",finger:"Meñique derecho",hint:"Usa el meñique derecho. La etiqueta cambia según tu distribución."}]},
-fingers:{title:"Conoce tus dedos",tag:"LECCIÓN 02 · COLOCACIÓN",description:"Cada dedo tiene una zona de trabajo. Practica el alcance desde la fila central y vuelve a la posición de descanso.",intro:"Mantén las muñecas relajadas y evita apoyar todo el peso sobre ellas. Cada tecla se pulsa y se suelta con suavidad.",steps:[{key:"Q",code:"KeyQ",finger:"Meñique izquierdo",hint:"Alcanza Q con el meñique izquierdo y vuelve a A."},{key:"W",code:"KeyW",finger:"Anular izquierdo",hint:"Alcanza W con el anular izquierdo y vuelve a S."},{key:"E",code:"KeyE",finger:"Medio izquierdo",hint:"Alcanza E con el dedo medio izquierdo y vuelve a D."},{key:"R",code:"KeyR",finger:"Índice izquierdo",hint:"Alcanza R con el índice izquierdo y vuelve a F."},{key:"U",code:"KeyU",finger:"Índice derecho",hint:"Alcanza U con el índice derecho y vuelve a J."},{key:"I",code:"KeyI",finger:"Medio derecho",hint:"Alcanza I con el dedo medio derecho y vuelve a K."},{key:"O",code:"KeyO",finger:"Anular derecho",hint:"Alcanza O con el anular derecho y vuelve a L."},{key:"P",code:"KeyP",finger:"Meñique derecho",hint:"Alcanza P con el meñique derecho y vuelve a Ñ."},{key:"Z",code:"KeyZ",finger:"Meñique izquierdo",hint:"Alcanza Z con el meñique izquierdo."},{key:"M",code:"KeyM",finger:"Índice derecho",hint:"Alcanza M con el índice derecho."}]},
-shift:{title:"Mayúsculas y símbolos",tag:"LECCIÓN 03 · SHIFT",description:"Shift se mantiene pulsada mientras presionas otra tecla. Usa la mano contraria a la tecla que vas a escribir cuando sea cómodo.",intro:"Primero identifica Shift a ambos lados. Después practica combinaciones reales: el sistema comprueba que mantengas Shift.",steps:[{key:"SHIFT",codes:["ShiftLeft","ShiftRight"],finger:"Ambos meñiques",hint:"Localiza las dos teclas Shift y pulsa una."},{key:"A",code:"KeyA",modifiers:["SHIFT"],finger:"Meñique izquierdo + Shift",hint:"Mantén Shift pulsada y presiona A. Debes mantener ambas teclas."},{key:"1",code:"Digit1",modifiers:["SHIFT"],symbol:true,finger:"Dedo correspondiente + Shift",hint:"Mantén Shift y pulsa 1. En las distribuciones seleccionadas el resultado es !."},{key:"2",code:"Digit2",modifiers:["SHIFT"],symbol:true,finger:"Dedo correspondiente + Shift",hint:"Mantén Shift y pulsa 2. El símbolo cambia entre distribuciones."},{key:"SHIFT",codes:["ShiftLeft","ShiftRight"],oppositeOfPrevious:"SHIFT",finger:"Meñique contrario",hint:"Ahora usa la tecla Shift del lado contrario al que utilizaste al principio."}]},
-numbers:{title:"Los números",tag:"LECCIÓN 04 · FILA NUMÉRICA",description:"Aprende a escribir los números del 1 al 0 usando la fila superior del teclado. Cada dedo tiene una zona asignada.",intro:"No mires tus manos. Observa el número grande, identifica el dedo y vuelve a la fila de descanso después de cada pulsación.",steps:[
-{key:"1",code:"Digit1",finger:"Meñique izquierdo",hint:"El meñique izquierdo alcanza el número 1."},{key:"2",code:"Digit2",finger:"Anular izquierdo",hint:"El anular izquierdo alcanza el número 2."},{key:"3",code:"Digit3",finger:"Medio izquierdo",hint:"El dedo medio izquierdo alcanza el número 3."},{key:"4",code:"Digit4",finger:"Índice izquierdo",hint:"El índice izquierdo alcanza el número 4."},{key:"5",code:"Digit5",finger:"Índice izquierdo",hint:"El índice izquierdo alcanza el número 5."},{key:"6",code:"Digit6",finger:"Índice derecho",hint:"El índice derecho alcanza el número 6."},{key:"7",code:"Digit7",finger:"Índice derecho",hint:"El índice derecho alcanza el número 7."},{key:"8",code:"Digit8",finger:"Medio derecho",hint:"El dedo medio derecho alcanza el número 8."},{key:"9",code:"Digit9",finger:"Anular derecho",hint:"El anular derecho alcanza el número 9."},{key:"0",code:"Digit0",finger:"Meñique derecho",hint:"El meñique derecho alcanza el número 0."}]},
-alt:{title:"Alt y AltGr",tag:"LECCIÓN 05 · TECLAS ALT",description:"Alt y AltGr no son lo mismo. Alt se usa en algunos atajos; AltGr permite escribir caracteres adicionales en muchos teclados.",intro:"Primero reconoce Alt izquierdo. Después identifica Alt derecho/AltGr. No combines Alt con letras al azar: algunos atajos pueden cambiar la ventana o abrir menús.",steps:[{key:"ALT",codes:["AltLeft"],finger:"Meñique izquierdo",hint:"Pulsa Alt izquierdo una vez y suéltalo."},{key:"ALT",codes:["AltRight"],finger:"Meñique derecho",hint:"Pulsa Alt derecho. En muchos teclados esta tecla funciona como AltGr."}]},
-altgr:{title:"Escribir símbolos con AltGr",tag:"LECCIÓN 06 · ALTGR + TECLA",description:"AltGr abre una tercera opción en algunas teclas. El símbolo depende de la distribución del teclado; aprende a mirar la guía antes de combinar.",intro:"Mantén AltGr con el meñique derecho y pulsa la otra tecla. Si tu teclado o sistema no reconoce esa combinación, el ejercicio puede no estar disponible en ese equipo.",steps:[{key:"Q",code:"KeyQ",modifiers:["ALTGR"],finger:"Meñique derecho + meñique izquierdo",hint:"Mantén AltGr y pulsa Q. En muchos teclados latinoamericanos aparece @.",layouts:["latam"],symbol:true},{key:"2",code:"Digit2",modifiers:["ALTGR"],finger:"Meñique derecho + anular izquierdo",hint:"Mantén AltGr y pulsa 2. En algunos teclados españoles aparece @.",layouts:["es"],symbol:true},{key:"E",code:"KeyE",modifiers:["ALTGR"],finger:"Meñique derecho + dedo medio izquierdo",hint:"Mantén AltGr y pulsa E. En algunos teclados aparece el símbolo del euro.",layouts:["es"],symbol:true}]}
- ,
-symbols:{title:"Los símbolos del teclado",tag:"LECCIÓN 07 · SIGNOS Y SÍMBOLOS",description:"Los símbolos sirven para escribir preguntas, cantidades, direcciones y mensajes. Aprende dónde están y cuándo necesitas Shift.",intro:"Cada tecla puede tener más de un símbolo. Primero practica el símbolo principal y después el símbolo alternativo manteniendo Shift.",steps:[]}
-};
-const symbolLayoutNotes={latam:"Los símbolos de teclas y Shift pueden variar según el modelo exacto del teclado latinoamericano.",es:"En España, algunas teclas de puntuación y AltGr dependen del teclado ISO y del sistema.",us:"En US, Shift + número y Shift + puntuación siguen el mapa ANSI habitual."};
-const wordSets=[{word:"sal",hint:"Una palabra corta para coordinar tres dedos."},{word:"ala",hint:"Alterna entre el meñique y el anular izquierdos."},{word:"sala",hint:"Repite el patrón con calma y precisión."},{word:"las",hint:"Cierra el reto combinando ambas manos."}];
-const wordKeys={a:["KeyA","Meñique izquierdo"],s:["KeyS","Anular izquierdo"],l:["KeyL","Anular derecho"]};
-lessons.words={title:"Tus primeras palabras",tag:"LECCIÓN 08 · PALABRAS",description:"Ahora que reconoces las teclas de la fila central, vamos a unirlas para escribir palabras reales. Primero precisión; después, ritmo.",intro:"Observa cómo se ilumina cada letra. Pulsa una tecla cada vez y deja que los dedos vuelvan a su posición de descanso.",steps:wordSets.flatMap((item,wordIndex)=>[...item.word].map((letter,index)=>({key:letter.toUpperCase(),code:wordKeys[letter][0],finger:wordKeys[letter][1],hint:item.hint,word:item.word,wordIndex,letterIndex:index,wordLength:item.word.length})))};
-const rows=[["Backquote","Digit1","Digit2","Digit3","Digit4","Digit5","Digit6","Digit7","Digit8","Digit9","Digit0","Minus","Equal","Backspace"],["Tab","KeyQ","KeyW","KeyE","KeyR","KeyT","KeyY","KeyU","KeyI","KeyO","KeyP","BracketLeft","BracketRight","Backslash"],["KeyA","KeyS","KeyD","KeyF","KeyG","KeyH","KeyJ","KeyK","KeyL","Semicolon","Quote","Enter"],["ShiftLeft","KeyZ","KeyX","KeyC","KeyV","KeyB","KeyN","KeyM","Comma","Period","Slash","IntlBackslash","ShiftRight"],["ControlLeft","AltLeft","Space","AltRight","ControlRight"]];
-const layouts=["latam","es","us"],storageKey="neurobot-learning-v2";
-const symbolFinger={Backquote:"Meñique izquierdo",Digit1:"Meñique izquierdo",Digit2:"Anular izquierdo",Digit3:"Medio izquierdo",Digit4:"Índice izquierdo",Digit5:"Índice izquierdo",Digit6:"Índice derecho",Digit7:"Índice derecho",Digit8:"Medio derecho",Digit9:"Anular derecho",Digit0:"Meñique derecho",Minus:"Meñique derecho",Equal:"Meñique derecho",BracketLeft:"Meñique derecho",BracketRight:"Meñique derecho",Backslash:"Meñique derecho",Semicolon:"Meñique derecho",Quote:"Meñique derecho",Comma:"Medio derecho",Period:"Anular derecho",Slash:"Meñique derecho",IntlBackslash:"Meñique izquierdo"};
-const symbolCodes=Object.keys(symbolFinger);
-lessons.symbols.steps=layouts.flatMap(layout=>symbolCodes.flatMap(code=>{const base=Engine.labelForCode(code,layout),shifted=Engine.shiftedLabel(code,layout);const steps=[{key:base,code,finger:symbolFinger[code],hint:"Pulsa "+base+" sin mantener Shift.",layouts:[layout]}];if(shifted!==base)steps.push({key:shifted,code,modifiers:["SHIFT"],symbol:true,finger:symbolFinger[code]+" + meñique contrario (Shift)",hint:"Mantén Shift y pulsa "+base+" para escribir "+shifted+".",layouts:[layout]});return steps;}));
-lessons.altgr.steps=layouts.flatMap(layout=>["KeyQ","KeyE","Digit2","BracketLeft","BracketRight","Backslash"].flatMap(code=>{const symbol=Engine.altGrLabel(code,layout);return symbol?[{key:symbol,code,modifiers:["ALTGR"],symbol:true,finger:"Meñique derecho (AltGr) + "+(symbolFinger[code]||"dedo indicado"),hint:"Mantén AltGr y pulsa "+Engine.labelForCode(code,layout)+" para escribir "+symbol+".",layouts:[layout]}]:[];}));
-function read(key,fallback){try{const v=localStorage.getItem(key);return v===null?fallback:v;}catch(_){return fallback;}}
-function write(key,value){try{localStorage.setItem(key,value);return true;}catch(_){return false;}}
-function load(){try{const v=JSON.parse(read(storageKey,"{}"));return{completed:Array.isArray(v.completed)?v.completed.filter(x=>Object.hasOwn(lessons,x)):[],totalCorrect:Number.isFinite(v.totalCorrect)?v.totalCorrect:0,totalAttempts:Number.isFinite(v.totalAttempts)?v.totalAttempts:0,keyErrors:v.keyErrors&&typeof v.keyErrors==="object"?v.keyErrors:{},bestStreak:Number.isFinite(v.bestStreak)?v.bestStreak:0};}catch(_){return{completed:[],totalCorrect:0,totalAttempts:0,keyErrors:{},bestStreak:0};}}
-const saved=load(),oldLayout=read("neurobot-layout","latam");
-const today=()=>new Date().toLocaleDateString("en-CA");let daily;try{daily=JSON.parse(read("neurobot-daily-v1","{}"));}catch(_){daily={};}if(daily.date!==today())daily={date:today(),correct:0};if(!Number.isFinite(daily.correct))daily.correct=0;
-const dailyGoal=20;function persistDaily(){write("neurobot-daily-v1",JSON.stringify(daily));}
-const state={lesson:"home",index:0,finished:false,correct:0,attempts:0,lastShiftCode:null,streak:0,startedAt:Date.now(),layout:layouts.includes(oldLayout)?oldLayout:"latam",...saved};state.completed=new Set(state.completed);
-const $=id=>document.getElementById(id);
-const steps=()=>lessons[state.lesson].steps.filter(s=>!s.layouts||s.layouts.includes(state.layout));
-const current=()=>state.finished?null:steps()[state.index]||null;
-function label(s){if(!s)return"✓";if(s.key==="ALT")return s.codes?.[0]==="AltRight"?"ALTGR":"ALT";if(s.symbol&&s.modifiers?.includes("SHIFT"))return Engine.shiftedLabel(s.code,state.layout);return s.key==="Ñ"?Engine.labelForCode(s.code,state.layout):s.key;}
-function target(s){if(!s)return"✓";if(s.key==="ALT")return s.codes?.[0]==="AltRight"?"ALTGR":"ALT";if(s.modifiers?.includes("SHIFT"))return"SHIFT + "+s.key;if(s.modifiers?.includes("ALTGR"))return"ALTGR + "+s.key;return label(s);}
-function renderKeyboard(){const el=$("keyboard");el.replaceChildren();const s=current(),codes=s?(s.codes||[s.code].filter(Boolean)).slice():[];if(s?.modifiers?.includes("SHIFT"))codes.push("ShiftLeft","ShiftRight");if(s?.modifiers?.includes("ALTGR"))codes.push("AltRight");rows.forEach(row=>{const line=document.createElement("div");line.className="key-row";row.forEach(code=>{const key=document.createElement("div");key.className="key"+(["ShiftLeft","ShiftRight","ControlLeft","ControlRight","AltLeft","AltRight","Backspace","Enter","Tab"].includes(code)?" wide":"")+(code==="Space"?" space":"");const main=document.createElement("span");main.className="key-main";main.textContent=Engine.labelForCode(code,state.layout);key.append(main);const shifted=Engine.shiftedLabel(code,state.layout),altgr=Engine.altGrLabel(code,state.layout);if(shifted!==main.textContent||altgr){const marks=document.createElement("small");marks.className="key-alternates";marks.textContent=[shifted!==main.textContent?"⇧ "+shifted:"",altgr?"AltGr "+altgr:""].filter(Boolean).join(" · ");key.append(marks);}key.setAttribute("aria-hidden","true");if(codes.includes(code))key.classList.add("target");line.append(key);});el.append(line);});}
-function renderWordGuide(){const box=$("word-guide"),s=current();if(!box)return;if(state.lesson!=="words"||!s){box.hidden=true;return;}box.hidden=false;$("word-counter").textContent="PALABRA "+(s.wordIndex+1)+" / "+wordSets.length;$("word-help").textContent=wordSets[s.wordIndex].hint;const host=$("word-letters");host.replaceChildren();[...s.word].forEach((letter,index)=>{const span=document.createElement("span");span.className="word-letter"+(index<s.letterIndex?" done":index===s.letterIndex?" current":"");span.textContent=letter.toUpperCase();if(index===s.letterIndex)span.setAttribute("aria-current","step");host.append(span);});}
-function celebrateKey(){const panel=document.querySelector(".practice-panel");panel.classList.remove("key-success");void panel.offsetWidth;panel.classList.add("key-success");}
-function renderFingerGuide(){const s=current(),caption=$("finger-guide-caption"),guide=$("finger-guide-hands");guide.querySelectorAll(".finger").forEach(el=>el.classList.remove("active"));if(!s){caption.textContent="Lección completada";return;}const f=(s.finger||"").toLowerCase();const map=[["meñique","pinky"],["anular","ring"],["medio","middle"],["índice","index"],["pulgar","thumb"]];const mark=(hand,name)=>{const found=map.find(([word])=>name.includes(word));if(found){const el=guide.querySelector(`[data-finger="${hand}-${found[1]}"]`);if(el)el.classList.add("active");}};if(f.includes("altgr")){mark("right","meñique");const second=f.split("+")[1]||"";mark(second.includes("izquierd")?"left":"right",second);caption.textContent="AltGr (meñique derecho) + tecla indicada";return;}if(f.includes("+")){const parts=f.split("+");for(let i=0;i<parts.length;i++){const part=parts[i];if(part.includes("contrario")){mark(parts[0].includes("izquierd")?"right":"left","meñique");continue;}const hand=part.includes("izquierd")?"left":part.includes("derech")?"right":"";if(hand)mark(hand,part);}caption.textContent=s.finger;return;}const hand=f.includes("izquierd")?"left":f.includes("derech")?"right":"";if(hand){mark(hand,f);caption.textContent=(hand==="left"?"Izquierda":"Derecha")+" · "+(map.find(([word])=>f.includes(word))?.[0]||"dedo");}else if(f.includes("ambos")){guide.querySelectorAll(".finger[data-finger$=\"pinky\"]").forEach(el=>el.classList.add("active"));caption.textContent="Ambos meñiques";}else{caption.textContent=s.finger||"Observa la tecla objetivo";}}
-function weak(){const a=Object.entries(state.keyErrors).sort((x,y)=>y[1]-x[1]);return a.length?a[0][0]:"—";}
-function renderStats(){const accuracy=state.totalAttempts?Math.round(state.totalCorrect/state.totalAttempts*100):null;const mins=Math.max((Date.now()-state.startedAt)/60000,1/60);$("stat-keys").textContent=state.totalCorrect;$("stat-accuracy").textContent=accuracy===null?"—":accuracy+"%";$("stat-sessions").textContent=state.completed.size;$("stat-speed").textContent=Math.round(state.correct/mins);$("stat-errors").textContent=weak();$("stat-streak").textContent=state.streak;const dailyPct=Math.min(100,Math.round(daily.correct/dailyGoal*100));$("daily-count").textContent=daily.correct+" / "+dailyGoal;$("daily-progress").style.width=dailyPct+"%";$("daily-progress").parentElement.setAttribute("aria-valuenow",String(dailyPct));$("daily-message").textContent=daily.correct>=dailyGoal?"¡Objetivo diario alcanzado!":(dailyGoal-daily.correct)+" teclas correctas para completar tu objetivo.";}
-function persist(){write(storageKey,JSON.stringify({completed:[...state.completed],totalCorrect:state.totalCorrect,totalAttempts:state.totalAttempts,keyErrors:state.keyErrors,bestStreak:state.bestStreak}));}
-function render(){const lesson=lessons[state.lesson],list=steps(),s=current(),pct=state.finished?100:Math.round(state.index/Math.max(list.length,1)*100);$("lesson-title").textContent=lesson.title;$("lesson-tag").textContent=lesson.tag;$("lesson-description").textContent=lesson.description;$("lesson-intro").textContent=lesson.intro;$("lesson-count").textContent=String(Object.keys(lessons).indexOf(state.lesson)+1).padStart(2,"0")+" / 08";$("step-chip").textContent=state.finished?"Completada":"Paso "+(state.index+1)+" de "+list.length;$("target-key").textContent=target(s);$("target-hint").textContent=s?(s.finger?s.finger+" · ":"")+s.hint:"Has terminado. Puedes repetir esta lección o elegir otra.";$("instruction-text").textContent=state.finished?"¡Excelente! Has completado esta lección.":s.modifiers?.includes("SHIFT")?"Mantén Shift pulsada y presiona la tecla indicada.":s.modifiers?.includes("ALTGR")?"Mantén AltGr pulsada y presiona la tecla indicada.":"Pulsa "+target(s)+" en tu teclado.";$("progress-text").textContent=pct+"%";$("progress-bar").style.width=pct+"%";$("progress-bar").parentElement.setAttribute("aria-valuenow",String(pct));$("lesson-list").querySelectorAll(".lesson-item").forEach(b=>{const active=b.dataset.lesson===state.lesson;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");b.querySelector(".lesson-status").textContent=state.completed.has(b.dataset.lesson)?"✓":active?"●":"○";});$("lesson-list").querySelector('[data-lesson="home"] small').textContent=state.layout==="us"?"Fila central: A S D F J K L ;":"Fila central: A S D F J K L Ñ";$("layout-note").textContent=(state.layout==="us"?"US: la posición Semicolon muestra ;.":"Teclado español: Semicolon suele mostrar Ñ.")+" "+(symbolLayoutNotes[state.layout]||"");renderKeyboard();renderFingerGuide();renderWordGuide();renderStats();}
-function feedback(msg,type=""){$("feedback").textContent=msg;$("feedback").className="feedback "+type;}
-function complete(){state.finished=true;state.completed.add(state.lesson);persist();feedback("¡Reto completado! Has escrito todas las palabras. Tu progreso queda guardado en este dispositivo.","good");}
-function advance(){const list=steps();if(state.index>=list.length-1)complete();else{state.index++;feedback("¡Muy bien! Tecla correcta. Suelta y continúa con la siguiente.","good");}render();}
-function onKey(event){const target=event.target;if(target&&typeof target.closest==="function"&&target.closest("button,select,input,textarea,[contenteditable=\"true\"]"))return;if((event.ctrlKey||event.metaKey)&&!Engine.isAltGraph(event))return;if(state.finished||event.repeat||event.isComposing)return;const s=current();if(!s)return;if(s.modifiers?.includes("SHIFT")&&(event.code==="ShiftLeft"||event.code==="ShiftRight"))return;if(s.modifiers?.includes("ALTGR")&&event.code==="AltRight")return;const expected=s.codes||[s.code].filter(Boolean);const ok=expected.length?Engine.matches(event,s,{previousModifierCode:state.lastShiftCode}):false;state.attempts++;state.totalAttempts++;if(ok){celebrateKey();state.correct++;state.totalCorrect++;daily.correct++;persistDaily();state.streak++;state.bestStreak=Math.max(state.bestStreak,state.streak);if(s.key==="SHIFT")state.lastShiftCode=event.code;if(s.key==="ALT"||s.code==="Space")event.preventDefault();feedback("¡Correcto! Buena pulsación. Continúa a tu ritmo.","good");persist();advance();}else{state.streak=0;const k=label(s);state.keyErrors[k]=(state.keyErrors[k]||0)+1;const repeats=state.keyErrors[k];const coaching=repeats>=5?"Parece una tecla difícil. Haz una pausa breve, vuelve a la posición de descanso y prueba lentamente.":repeats>=3?"Vamos a reforzarla: mira el dedo indicado y vuelve a la posición de descanso antes de pulsar.":repeats===2?"Segundo intento: reduce el ritmo y utiliza "+(s.finger||"el dedo indicado")+".":"Lee la pista y prepara "+(s.finger||"el dedo indicado")+". ";feedback("Todavía no. "+coaching+" Objetivo: "+target(s)+".","bad");persist();renderStats();}}
-function select(id){if(!lessons[id])return;state.lesson=id;state.index=0;state.finished=false;state.lastShiftCode=null;state.streak=0;state.startedAt=Date.now();feedback("Lección seleccionada. Lee la indicación y comienza cuando estés listo.");render();}
-document.addEventListener("keydown",onKey);
-$("lesson-list").addEventListener("click",e=>{const b=e.target.closest("[data-lesson]");if(b)select(b.dataset.lesson);});
-$("restart-button").addEventListener("click",()=>{state.index=0;state.finished=false;state.lastShiftCode=null;state.streak=0;state.correct=0;state.attempts=0;state.startedAt=Date.now();feedback("Lección reiniciada. Puedes practicar sin prisa.");render();});
-$("layout-select").value=state.layout;$("layout-select").addEventListener("change",e=>{const v=e.target.value;if(!layouts.includes(v))return;state.layout=v;state.index=0;state.finished=false;state.lastShiftCode=null;state.startedAt=Date.now();write("neurobot-layout",v);feedback("Distribución actualizada. El ejercicio se reinició para evitar mezclar posiciones.");render();});
-$("help-button").addEventListener("click",()=>{$("help-panel").hidden=!$("help-panel").hidden;$("help-button").setAttribute("aria-expanded",String(!$("help-panel").hidden));});
-render();
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (root) root.NeurobotEngine = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+
+  const BASE = {
+    Digit1:"1",Digit2:"2",Digit3:"3",Digit4:"4",Digit5:"5",Digit6:"6",Digit7:"7",Digit8:"8",Digit9:"9",Digit0:"0",\n    Numpad1:"1",Numpad2:"2",Numpad3:"3",Numpad4:"4",Numpad5:"5",Numpad6:"6",Numpad7:"7",Numpad8:"8",Numpad9:"9",Numpad0:"0",NumpadDecimal:".",NumpadAdd:"+",NumpadSubtract:"-",NumpadMultiply:"×",NumpadDivide:"÷",NumpadEnter:"ENTER",NumLock:"BLOQ NUM",
+    KeyQ:"Q",KeyW:"W",KeyE:"E",KeyR:"R",KeyT:"T",KeyY:"Y",KeyU:"U",KeyI:"I",KeyO:"O",KeyP:"P",
+    KeyA:"A",KeyS:"S",KeyD:"D",KeyF:"F",KeyG:"G",KeyH:"H",KeyJ:"J",KeyK:"K",KeyL:"L",
+    KeyZ:"Z",KeyX:"X",KeyC:"C",KeyV:"V",KeyB:"B",KeyN:"N",KeyM:"M",
+    Backquote:"`",Minus:"-",Equal:"=",BracketLeft:"[",BracketRight:"]",Backslash:"\\",
+    Semicolon:";",Quote:"'",Comma:",",Period:".",Slash:"/",IntlBackslash:"<",
+    ShiftLeft:"SHIFT",ShiftRight:"SHIFT",ControlLeft:"CTRL",ControlRight:"CTRL",
+    AltLeft:"ALT",AltRight:"ALTGR",Space:"ESPACIO",Enter:"ENTER",Backspace:"⌫",Tab:"TAB"
+  };
+
+  // Etiquetas de referencia para variantes comunes; no sustituyen la leyenda física.
+  const MAPS = {
+    latam: {
+      Backquote:"°",Minus:"-",Equal:"+",BracketLeft:"´",BracketRight:"{",Backslash:"}",
+      Semicolon:"Ñ",Quote:"{",IntlBackslash:"<"
+    },
+    es: {
+      Backquote:"º",Minus:"'",Equal:"¡",BracketLeft:"´",BracketRight:"+",Backslash:"ç",
+      Semicolon:"Ñ",Quote:"´",IntlBackslash:"<"
+    },
+    us: {
+      Backquote:"`",Minus:"-",Equal:"=",BracketLeft:"[",BracketRight:"]",Backslash:"\\",
+      Semicolon:";",Quote:"'",IntlBackslash:"\\"
+    }
+  };
+
+  const SHIFT = {
+    latam: {
+      Digit1:"!",Digit2:'"',Digit3:"#",Digit4:"$",Digit5:"%",Digit6:"&",Digit7:"/",Digit8:"(",Digit9:")",Digit0:"=",
+      Minus:"?",Equal:"¿",BracketLeft:"¨",BracketRight:"*",Semicolon:"Ñ",Quote:"{",Comma:";",Period:":",Slash:"_"
+    },
+    es: {
+      Digit1:"!",Digit2:'"',Digit3:"·",Digit4:"$",Digit5:"%",Digit6:"&",Digit7:"/",Digit8:"(",Digit9:")",Digit0:"=",
+      Minus:"?",Equal:"¿",BracketLeft:"¨",BracketRight:"*",Backslash:"Ç",Semicolon:"Ñ",Quote:"´",
+      Comma:";",Period:":",Slash:"_"
+    },
+    us: {
+      Digit1:"!",Digit2:"@",Digit3:"#",Digit4:"$",Digit5:"%",Digit6:"^",Digit7:"&",Digit8:"*",Digit9:"(",Digit0:")",
+      Minus:"_",Equal:"+",BracketLeft:"{",BracketRight:"}",Backslash:"|",Semicolon:":",Quote:'"',
+      Comma:"<",Period:">",Slash:"?"
+    }
+  };
+
+  function validLayout(layout) {
+    return Object.prototype.hasOwnProperty.call(MAPS, layout) ? layout : "latam";
+  }
+  function labelForCode(code, layout = "latam") {
+    const selected = validLayout(layout);
+    return MAPS[selected][code] ?? BASE[code] ?? code;
+  }
+  function shiftedLabel(code, layout = "latam") {
+    const selected = validLayout(layout);
+    if (SHIFT[selected][code] !== undefined) return SHIFT[selected][code];
+    const base = labelForCode(code, selected);
+    return /^Key[A-Z]$/.test(code) ? base.toUpperCase() : base;
+  }
+  const ALTGR = {
+    latam: {KeyQ:"@",KeyE:"€",BracketLeft:"[",BracketRight:"]",Backslash:"}"},
+    es: {Digit2:"@",KeyE:"€",BracketLeft:"[",BracketRight:"]",Backslash:"}"},
+    us: {}
+  };
+  function altGrLabel(code, layout = "latam") {
+    const selected = validLayout(layout);
+    return ALTGR[selected][code] ?? "";
+  }
+
+  function isAltGraph(event) {
+    try {
+      return Boolean(event.getModifierState && event.getModifierState("AltGraph"));
+    } catch (_) {
+      return event.key === "AltGraph";
+    }
+  }
+  function matches(event, step, context = {}) {
+    if (!event || !step) return false;
+    const code = event.code || "";
+    let expected = step.codes || (step.code ? [step.code] : []);
+    if (step.key === "SHIFT" && expected.length === 0) expected = ["ShiftLeft", "ShiftRight"];
+    if (step.oppositeOfPrevious === "SHIFT") {
+      const previous = context.previousModifierCode;
+      if (previous !== "ShiftLeft" && previous !== "ShiftRight") return false;
+      expected = [previous === "ShiftLeft" ? "ShiftRight" : "ShiftLeft"];
+    }
+    if (expected.length && !expected.includes(code)) return false;
+    if (step.key === "SHIFT") return (code === "ShiftLeft" || code === "ShiftRight") && expected.includes(code);
+    if (step.key === "ALT") {
+      return (code === "AltLeft" || code === "AltRight") &&
+        expected.includes(code) && (event.key === "Alt" || event.key === "AltGraph" || isAltGraph(event));
+    }
+    const modifiers = step.modifiers || [];
+    if (modifiers.includes("SHIFT") && !event.shiftKey) return false;
+    if (modifiers.includes("ALTGR") && !isAltGraph(event)) return false;
+    if (modifiers.includes("ALT") && !(event.altKey && !isAltGraph(event))) return false;
+    return Boolean(step.code && code === step.code);
+  }
+
+  return { labelForCode, shiftedLabel, altGrLabel, matches, isAltGraph };
+});
