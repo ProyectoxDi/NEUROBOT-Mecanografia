@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Aprende a utilizar el teclado paso a paso con NEUROBOT Mecanografía.">
+  <title>NEUROBOT | Mecanografía desde cero</title>
+  <link rel="stylesheet" href="src/styles.css">
+  <script src="src/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="NEUROBOT inicio"><span class="brand-mark">N</span><span>NEUROBOT <small>MECANOGRAFÍA</small></span></a>
+    <div class="top-actions">
+      <label class="sr-only" for="layout-select">Distribución del teclado</label>
+      <select id="layout-select" aria-label="Distribución del teclado">
+        <option value="latam">Español Latinoamérica</option>
+        <option value="es">Español España</option>
+        <option value="us">English US</option>
+      </select>
+      <span class="level-pill">Nivel inicial</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">TU PRIMER PASO EN EL TECLADO</p>
+        <h1>Aprende a escribir.<br><span>Tecla por tecla.</span></h1>
+        <p class="intro">No necesitas experiencia. Te acompañamos desde lo más básico, con explicaciones sencillas y ejercicios a tu ritmo.</p>
+      </div>
+      <div class="welcome-art" aria-hidden="true"><div class="art-key">A</div><div class="art-key accent">S</div><div class="art-key">D</div><div class="art-key">F</div><div class="art-spark">✦</div></div>
+    </section>
+
+    <section class="workspace" aria-label="Área de aprendizaje">
+      <aside class="lesson-panel">
+        <div class="section-heading"><span>RUTA DE APRENDIZAJE</span><span id="lesson-count">01 / 03</span></div>
+        <nav id="lesson-list" class="lesson-list" aria-label="Lecciones">
+          <button class="lesson-item active" data-lesson="home"><span class="lesson-number">01</span><span><b>Conoce la fila central</b><small>Encuentra las teclas A S D F J K L Ñ</small></span><span class="lesson-status">●</span></button>
+          <button class="lesson-item" data-lesson="shift"><span class="lesson-number">02</span><span><b>La tecla Shift</b><small>Mayúsculas y símbolos</small></span><span class="lesson-status">○</span></button>
+          <button class="lesson-item" data-lesson="alt"><span class="lesson-number">03</span><span><b>La tecla Alt</b><small>Conoce la tecla modificadora</small></span><span class="lesson-status">○</span></button>
+        </nav>
+        <div class="tip-card"><span class="tip-icon">✦</span><div><b>Un consejo</b><p>Ve despacio. Primero buscamos precisión; la velocidad llegará con la práctica.</p></div></div>
+      </aside>
+
+      <section class="practice-panel">
+        <div class="practice-header"><div><p class="eyebrow" id="lesson-tag">LECCIÓN 01 · FUNDAMENTOS</p><h2 id="lesson-title">Conoce la fila central</h2></div><span class="step-chip" id="step-chip">Paso 1</span></div>
+        <p class="lesson-description" id="lesson-description">La fila central es el punto de partida. Observa las teclas y coloca tus dedos con suavidad.</p>
+        <div class="instruction" role="status"><span class="instruction-icon">⌨</span><span id="instruction-text">Pulsa la tecla <strong>A</strong> en tu teclado.</span></div>
+        <div class="target-area"><span class="target-label">TECLA QUE DEBES PRACTICAR</span><div class="target-key" id="target-key">A</div><p id="target-hint">Usa el dedo meñique de la mano izquierda.</p></div>
+        <div class="keyboard-wrap"><div class="keyboard-caption"><span>TECLADO DE REFERENCIA</span><span class="legend"><i></i> Tecla objetivo</span></div><div id="keyboard" class="keyboard" aria-label="Representación visual del teclado"></div></div>
+        <div class="exercise-footer"><div class="progress-block"><div class="progress-label"><span>Progreso de la lección</span><b id="progress-text">0%</b></div><div class="progress-track"><span id="progress-bar"></span></div></div><button id="restart-button" class="secondary-button" type="button">Reiniciar</button></div>
+        <div id="feedback" class="feedback" aria-live="polite">Cuando estés listo, pulsa la tecla indicada.</div>
+      </section>
+    </section>
+
+    <section class="stats" aria-label="Estadísticas de práctica">
+      <div><span class="stat-icon">⌁</span><span><b id="stat-keys">0</b><small>Teclas correctas</small></span></div>
+      <div><span class="stat-icon">◎</span><span><b id="stat-accuracy">—</b><small>Precisión</small></span></div>
+      <div><span class="stat-icon">◷</span><span><b id="stat-sessions">0</b><small>Lecciones completadas</small></span></div>
+    </section>
+    <footer><span>NEUROBOT · Aprende a tu ritmo</span><span>Tu progreso se guarda en este dispositivo.</span></footer>
+  </main>
+</body>
+</html>
