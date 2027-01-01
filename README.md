@@ -1,54 +1,41 @@
 # NEUROBOT Mecanografía
 
-Plataforma educativa de mecanografía para principiantes absolutos, estudiantes y adultos.
-Aplicación web estática, sin frameworks ni dependencias de pago.
+Plataforma educativa de mecanografía para principiantes absolutos, estudiantes y adultos. Aplicación web estática, sin frameworks ni dependencias externas.
 
 ## Estado
-**MVP en corrección y validación — cambios de auditoría en `develop`.**
+MVP ampliado en `develop`: cinco rutas introductorias, teclado visual, distribución seleccionable y métricas locales. Pendiente de validación manual con personas principiantes y teclados físicos.
 
-## Funcionalidades
-- Selector de distribución Español Latinoamérica, Español España y English US.
-- Teclado virtual basado en posiciones físicas (`KeyboardEvent.code`).
-- Lecciones introductorias de fila central, Shift y Alt.
-- Validación de combinaciones Shift + tecla.
-- Progreso de lección, precisión y retroalimentación.
-- Persistencia local del progreso completado y de la distribución elegida.
-- Diseño adaptable.
+## Aprendizaje incluido
+1. Primera fila: ubicación de la fila central y dedo recomendado.
+2. Conoce tus dedos: alcance de la fila superior e inferior.
+3. Mayúsculas y símbolos: combinaciones reales con Shift y símbolos de ejemplo.
+4. La tecla Alt: reconocimiento de Alt izquierdo y derecho.
+5. AltGr: combinaciones de ejemplo según distribución.
+
+## Distribuciones
+Se ofrecen Español Latinoamérica, Español España e English US. El motor muestra etiquetas para teclas comunes y algunos símbolos Shift. Las variantes regionales, teclados ISO/ANSI, teclas muertas y asignaciones personalizadas pueden diferir; el mapa es una guía y no una garantía universal de salida de caracteres.
+
+## Evaluación
+- Precisión acumulada: pulsaciones correctas / intentos.
+- Teclas correctas por minuto (KPM): velocidad de pulsación, no palabras por minuto.
+- Lecciones completadas, racha actual y tecla con más errores.
+- El progreso se almacena localmente en el navegador. No hay cuenta ni sincronización.
+
+## Accesibilidad y ergonomía
+- Controles con foco visible, etiquetas y mensajes de estado.
+- Instrucciones textuales que acompañan el teclado visual.
+- Diseño adaptable para pantallas pequeñas.
+- Recomendaciones de postura sin prometer prevención médica.
+- Se requiere una revisión real con lector de pantalla y usuarios con distintas necesidades.
+
+## Limitaciones técnicas
+- Alt y AltGr pueden ser interceptados o reportados de forma diferente por navegador, sistema operativo y teclado.
+- AltGr se valida mediante `getModifierState("AltGraph")`; las combinaciones de ejemplo no son universales.
+- Los eventos de teclado de una sola tecla no sustituyen ejercicios de texto corrido ni permiten calcular WPM de forma válida.
+- Las métricas y el progreso residen en el dispositivo y pueden borrarse al limpiar los datos del navegador.
 
 ## Ejecutar
-Abre `index.html` en un navegador moderno, o inicia un servidor local:
-`python -m http.server 8000` y visita `http://localhost:8000`.
+Abre `index.html` o inicia `python -m http.server 8000`.
 
-## Pruebas automatizadas
-Requiere Node.js 18 o superior. Ejecuta:
-`node --test`
-
-GitHub Actions ejecuta esta suite automáticamente en cada push y pull request hacia `main` o `develop`.
-
-## Estructura
-```text
-.
-├── index.html
-├── src/
-│   ├── app.js
-│   ├── lesson-engine.js
-│   └── styles.css
-├── tests/
-│   └── lesson-engine.test.cjs
-└── docs/
-    └── architecture.md
-```
-
-## Límites conocidos
-- Los ejercicios usan códigos físicos de tecla. La etiqueta visible cambia en la tecla de posición Semicolon entre layouts español y US; no pretende modelar todos los símbolos, teclas muertas ni variantes ISO/ANSI.
-- Los navegadores y sistemas pueden interceptar Alt. La captura no está garantizada en todas las combinaciones o plataformas.
-- AltGr se comporta de manera distinta según sistema y distribución; aún no se enseña una secuencia de caracteres AltGr como universal.
-- No hay cuentas ni sincronización entre dispositivos.
-- Las pruebas unitarias no sustituyen pruebas manuales en Chrome, Firefox, Safari y distintos teclados físicos.
-
-## Siguientes pasos
-1. Validación manual multi navegador y teclado.
-2. Ampliar mapas completos de layouts y AltGr.
-3. Añadir pruebas de interfaz y accesibilidad.
-4. Validación pedagógica con usuarios principiantes.
-5. Preparar despliegue cuando se apruebe.
+## Pruebas
+Con Node.js 18 o superior: `node --test`. GitHub Actions ejecuta comprobaciones sintácticas y pruebas unitarias.
