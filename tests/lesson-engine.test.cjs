@@ -41,9 +41,10 @@ test("la práctica de Shift admite ambos lados", () => {
   assert.equal(Engine.matches(key("ShiftRight"),step),true);
 });
 
-test("Alt distingue Alt izquierdo y derecho y no confunde AltGraph", () => {
+test("Alt distingue Alt izquierdo y acepta AltGraph en la posición derecha", () => {
   const step = {key:"ALT",codes:["AltLeft"]};
   assert.equal(Engine.matches(key("AltLeft"),step),true);
   assert.equal(Engine.matches(key("AltRight"),step),true);
-  assert.equal(Engine.matches(key("AltRight",{key:"AltGraph"}),step),false);
+  assert.equal(Engine.matches(key("AltRight",{key:"AltGraph"}),step),true);
+  assert.equal(Engine.matches(key("AltLeft",{key:"AltGraph"}),step),false);
 });
