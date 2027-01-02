@@ -254,3 +254,12 @@ body[data-theme="light"] .keyboard-filters label{color:#40566d}
   .keyboard.layout-iso .key[data-code="Enter"]{width:clamp(36px,11vw,48px)}
   .keyboard-filters{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
 }
+
+
+/* Microlección: explicación breve antes de cada ejercicio práctico. */
+.lesson-theory{margin:12px 0 14px;padding:12px 14px;border:1px solid #34465d;border-left:3px solid #65cfc4;border-radius:10px;background:#172538;color:#cbd8e7}
+.lesson-theory-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;color:#75dcd1;font-size:9px;font-weight:800;letter-spacing:.1em}
+.lesson-theory p{margin:0;font-size:12px;line-height:1.65;color:#cbd8e7}
+body[data-theme="light"] .lesson-theory{background:#f1f7fb;border-color:#d3e0e9;border-left-color:#168b83;color:#30465b}
+body[data-theme="light"] .lesson-theory p{color:#30465b}
+@media(max-width:700px){.lesson-theory{padding:10px 11px}.lesson-theory p{font-size:11px}}
