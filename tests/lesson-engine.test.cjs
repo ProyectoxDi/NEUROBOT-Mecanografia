@@ -86,3 +86,6 @@ test("muestra referencias de AltGr por distribución", () => {
 
 
 test("bloque numérico reconoce códigos físicos separados de la fila superior",()=>{assert.equal(Engine.labelForCode("Numpad7","latam"),"7");assert.equal(Engine.labelForCode("Numpad0","es"),"0");assert.equal(Engine.labelForCode("NumpadAdd","us"),"+");assert.equal(Engine.matches(key("Numpad7"),{key:"7",code:"Numpad7"}),true);assert.equal(Engine.matches(key("Digit7"),{key:"7",code:"Numpad7"}),false);});
+
+
+test("Shift identifica el símbolo adicional de la tecla ISO y ANSI",()=>{assert.equal(Engine.shiftedLabel("IntlBackslash","latam"),">");assert.equal(Engine.shiftedLabel("IntlBackslash","es"),">");assert.equal(Engine.shiftedLabel("IntlBackslash","us"),"|");assert.equal(Engine.shiftedLabel("Backslash","es"),"Ç");});
