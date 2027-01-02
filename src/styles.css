@@ -263,3 +263,18 @@ body[data-theme="light"] .keyboard-filters label{color:#40566d}
 body[data-theme="light"] .lesson-theory{background:#f1f7fb;border-color:#d3e0e9;border-left-color:#168b83;color:#30465b}
 body[data-theme="light"] .lesson-theory p{color:#30465b}
 @media(max-width:700px){.lesson-theory{padding:10px 11px}.lesson-theory p{font-size:11px}}
+
+/* Tabla de referencia para códigos Alt de Windows. */
+.alt-code-reference{margin:10px 0 14px;padding:13px 14px;border:1px solid #34465d;border-radius:10px;background:#142236;color:#d8e4f1}
+.alt-code-reference h3{margin:0 0 6px;color:#75dcd1;font-size:10px;letter-spacing:.08em}
+.alt-code-reference p{margin:5px 0 9px;font-size:11px;line-height:1.5;color:#b9c9d9}
+.alt-code-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.alt-code-grid span{padding:6px 7px;border:1px solid #34465d;border-radius:6px;background:#1b2b40;font-size:11px}
+.alt-code-grid b{color:#8cebdd}
+.alt-code-reference .alt-code-note{margin:10px 0 0;padding:8px;border-radius:6px;background:#20384a;color:#e0f8f4;font-weight:700;text-align:center}
+body[data-theme="light"] .alt-code-reference{background:#f1f7fb;border-color:#d3e0e9;color:#30465b}
+body[data-theme="light"] .alt-code-reference p{color:#40566d}
+body[data-theme="light"] .alt-code-grid span{background:#fff;border-color:#d3e0e9}
+body[data-theme="light"] .alt-code-grid b{color:#08796e}
+body[data-theme="light"] .alt-code-reference .alt-code-note{background:#e1f3ef;color:#075f57}
+@media(max-width:600px){.alt-code-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
