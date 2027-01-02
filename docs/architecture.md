@@ -1,34 +1,29 @@
-# Arquitectura inicial
-
-## Objetivo
-Mantener un MVP web estático, fácil de desplegar y sin servicios de pago.
+# Arquitectura y criterios de aprendizaje
 
 ## Componentes
-- `index.html`: estructura semántica y puntos de montaje.
-- `src/styles.css`: presentación responsive y estados visuales.
-- `src/app.js`: catálogo inicial de lecciones, estado de sesión, eventos de teclado y persistencia local.
+- `index.html`: estructura semántica, navegación de lecciones y regiones accesibles.
+- `src/styles.css`: interfaz adaptable, teclado visual y foco visible.
+- `src/lesson-engine.js`: etiquetas por distribución, símbolos Shift y validación de modificadores.
+- `src/app.js`: contenido pedagógico, progreso, métricas, persistencia local y eventos.
+- `tests/lesson-engine.test.cjs`: pruebas unitarias del motor.
 
-## Flujo de práctica
-1. El usuario elige una lección.
-2. La aplicación presenta una instrucción y una tecla objetivo.
-3. El usuario pulsa una tecla física.
-4. Se compara la entrada normalizada con el objetivo.
-5. Se actualizan progreso y métricas.
-6. Al completar todos los pasos se registra la lección en LocalStorage.
+## Criterios de las cinco propuestas
+1. **Principiante absoluto:** lenguaje directo, explicación previa, ayuda contextual y ruta de cinco lecciones.
+2. **Técnica de digitación:** asignación de dedos, fila central como posición de descanso y alcance de filas superior e inferior.
+3. **Distribuciones:** selector persistente LATAM / España / US, etiquetas físicas y ejemplos de símbolos. No se presenta el mapa como cobertura completa de cada variante regional.
+4. **Modificadores:** Shift real, lados diferenciados, Alt y ejemplos AltGr por distribución. Las combinaciones se etiquetan como ejemplos dependientes del teclado.
+5. **Evaluación:** precisión acumulada, KPM, racha, completitud y tecla con mayor número de errores.
 
-## Decisiones y límites
-- Sin framework ni empaquetador para reducir complejidad inicial.
-- El catálogo de lecciones está separado de la lógica de renderizado.
-- La persistencia es local y no equivale a una cuenta de usuario.
-- La selección de distribución todavía no altera completamente el mapa físico ni todos los símbolos. Es una preferencia inicial que requiere implementación posterior.
-- Alt y sus combinaciones requieren una matriz de compatibilidad por sistema operativo, navegador y layout antes de enseñar atajos concretos.
-- El MVP no controla la posición física de los dedos; solo ofrece indicaciones pedagógicas.
+## Validación
+- `KeyboardEvent.code` identifica la posición física.
+- `shiftKey` y `getModifierState("AltGraph")` verifican modificadores.
+- Eventos repetidos y composición de texto se ignoran.
+- El estado se guarda defensivamente en LocalStorage.
+- KPM se calcula como pulsaciones correctas por minuto de la sesión activa; no se etiqueta como WPM.
+- Las métricas de errores se agrupan por objetivo de práctica, no constituyen diagnóstico de habilidad.
 
-## Riesgos técnicos pendientes
-- El navegador puede interceptar combinaciones con Alt y otras teclas; algunos eventos no llegan a la página.
-- Los nombres y códigos de teclas dependen de teclado y sistema.
-- Falta añadir pruebas unitarias y pruebas automatizadas de navegador.
-- Se requiere revisión de accesibilidad con teclado y lector de pantalla.
-
-## Siguiente incremento recomendado
-Crear un modelo de layouts por distribución con códigos físicos (`KeyboardEvent.code`), etiquetas localizadas, teclas muertas, AltGr y combinaciones documentadas por plataforma.
+## Riesgos abiertos
+- Algunos navegadores y sistemas operativos interceptan Alt y combinaciones reservadas.
+- Las leyendas y símbolos varían en teclados ISO/ANSI, variantes regionales y distribuciones personalizadas.
+- No se ha hecho todavía una prueba observacional con principiantes, lector de pantalla ni dispositivos físicos variados.
+- No se sincroniza el progreso entre dispositivos.

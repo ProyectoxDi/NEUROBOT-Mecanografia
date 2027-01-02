@@ -1,66 +1,26 @@
 <!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="Aprende a utilizar el teclado paso a paso con NEUROBOT Mecanografía.">
-  <title>NEUROBOT | Mecanografía desde cero</title>
-  <link rel="stylesheet" href="src/styles.css">
-  <script src="src/app.js" defer></script>
-</head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="NEUROBOT inicio"><span class="brand-mark">N</span><span>NEUROBOT <small>MECANOGRAFÍA</small></span></a>
-    <div class="top-actions">
-      <label class="sr-only" for="layout-select">Distribución del teclado</label>
-      <select id="layout-select" aria-label="Distribución del teclado">
-        <option value="latam">Español Latinoamérica</option>
-        <option value="es">Español España</option>
-        <option value="us">English US</option>
-      </select>
-      <span class="level-pill">Nivel inicial</span>
-    </div>
-  </header>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101827"><meta name="description" content="Aprende mecanografía desde cero con lecciones guiadas, teclado visual y seguimiento de tu progreso."><title>NEUROBOT | Aprende mecanografía desde cero</title><link rel="stylesheet" href="src/styles.css"><script src="src/lesson-engine.js" defer></script><script src="src/app.js" defer></script></head>
+<body><header class="topbar"><a class="brand" href="#" aria-label="NEUROBOT inicio"><span class="brand-mark">N</span><span>NEUROBOT <small>MECANOGRAFÍA</small></span></a><div class="top-actions"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Activar modo día" title="Activar modo día" aria-pressed="false">☀</button><span class="level-pill">Aprende desde cero</span></div></header>
+<main class="page"><section class="welcome"><div><p class="eyebrow">TU PRIMER PASO EN EL TECLADO</p><h1>Aprende a escribir.<br><span>Tecla por tecla.</span></h1><p class="intro">No necesitas experiencia. Aprende dónde colocar tus dedos, reconoce cada tecla y practica a tu propio ritmo.</p></div><div class="welcome-art" aria-hidden="true"><div class="art-key">A</div><div class="art-key accent">S</div><div class="art-key">D</div><div class="art-key">F</div><div class="art-spark">✦</div></div></section>
+<section class="workspace" aria-label="Área de aprendizaje"><aside class="lesson-panel"><div class="section-heading"><span>RUTA DE APRENDIZAJE</span><span id="lesson-count">01 / 05</span></div><nav id="lesson-list" class="lesson-list" aria-label="Lecciones">
+<button class="lesson-item active" data-lesson="home" aria-current="step"><span class="lesson-number">01</span><span><b>Postura y fila guía</b><small>Ergonomía y fila guía</small></span><span class="lesson-status">●</span></button>
+<button class="lesson-item" data-lesson="fingers"><span class="lesson-number">02</span><span><b>Uso de Shift</b><small>Mayúsculas alternando Shift</small></span><span class="lesson-status">○</span></button>
+<button class="lesson-item" data-lesson="shift"><span class="lesson-number">03</span><span><b>Shift + números</b><small>Signos con Shift + números</small></span><span class="lesson-status">○</span></button>
+<button class="lesson-item" data-lesson="numbers"><span class="lesson-number">04</span><span><b>Alt + teclado numérico</b><small>Códigos Alt de Windows</small></span><span class="lesson-status">○</span></button>
+<button class="lesson-item" data-lesson="alt"><span class="lesson-number">05</span><span><b>ASCII y caracteres especiales</b><small>© ® ° ± £ ¥</small></span><span class="lesson-status">○</span></button>
+<button class="lesson-item" data-lesson="altgr"><span class="lesson-number">06</span><span><b>Puntuación y caracteres</b><small>¿ ? ¡ ! ; : , .</small></span><span class="lesson-status">○</span></button><button class="lesson-item" data-lesson="symbols"><span class="lesson-number">07</span><span><b>Operadores matemáticos</b><small>+ − × ÷ = % ^ < ></small></span><span class="lesson-status">○</span></button>
+<button class="lesson-item" data-lesson="words"><span class="lesson-number">08</span><span><b>Símbolos de programación</b><small>{ } [ ] ( ) y operadores</small></span><span class="lesson-status">○</span></button><button class="lesson-item" data-lesson="numpad"><span class="lesson-number">09</span><span><b>Código frecuente</b><small>@ # $ _ & ~ y código</small></span><span class="lesson-status">○</span></button><button class="lesson-item" data-lesson="challenge"><span class="lesson-number">10</span><span><b>Evaluación integral</b><small>Prueba de 10 minutos</small></span><span class="lesson-status">○</span></button></nav>
+<div class="tip-card"><span class="tip-icon">✦</span><div><b>Un consejo</b><p>La precisión es más importante que la velocidad. Descansa si sientes tensión en manos o muñecas.</p></div></div></aside>
+<section class="practice-panel">
+<div class="practice-header"><div><p class="eyebrow" id="lesson-tag">LECCIÓN 01 · PRIMER CONTACTO</p><h2 id="lesson-title">Tu punto de partida</h2></div><span class="step-chip" id="step-chip">Paso 1</span></div>
+<p class="lesson-description" id="lesson-description"></p><div class="lesson-intro" id="lesson-intro"></div><section class="lesson-theory" aria-label="Teoría breve"><div class="lesson-theory-heading"><span>APRENDE CÓMO FUNCIONA</span><span aria-hidden="true">✦</span></div><p id="lesson-theory"></p></section><section id="alt-code-reference" class="alt-code-reference" aria-label="Tabla de códigos Alt de Windows" hidden><h3>CÓDIGOS ALT ÚTILES · WINDOWS</h3><p>Mantén Alt izquierdo, escribe el número en el bloque numérico y suelta Alt. En portátiles sin numpad puede no funcionar. Los resultados pueden variar según la aplicación y la página de códigos.</p><div class="alt-code-grid"><span><b>Alt + 123</b> → {</span><span><b>Alt + 125</b> → }</span><span><b>Alt + 91</b> → [</span><span><b>Alt + 93</b> → ]</span><span><b>Alt + 92</b> → \</span><span><b>Alt + 124</b> → |</span><span><b>Alt + 64</b> → @</span><span><b>Alt + 126</b> → ~</span><span><b>Alt + 35</b> → #</span><span><b>Alt + 36</b> → $</span><span><b>Alt + 37</b> → %</span><span><b>Alt + 38</b> → &amp;</span><span><b>Alt + 40</b> → (</span><span><b>Alt + 41</b> → )</span><span><b>Alt + 43</b> → +</span><span><b>Alt + 45</b> → -</span></div><p class="alt-code-note">Práctica guiada: Alt + 1 + 2 + 3 → suelta Alt → {</p></section><div class="instruction" role="status"><span class="instruction-icon" aria-hidden="true">⌨</span><span id="instruction-text">Pulsa la tecla indicada.</span></div><section class="typing-result" aria-label="Resultado de escritura"><div class="typing-result-heading"><span>LO QUE VAS ESCRIBIENDO</span><button id="clear-typed" type="button" class="clear-typed">Limpiar</button></div><div id="typed-output" class="typed-output is-empty" aria-label="Texto digitado" aria-live="polite">Empieza a escribir aquí…</div></section>
+<div class="target-area"><span class="target-label">TECLA O COMBINACIÓN QUE DEBES PRACTICAR</span><div class="target-key" id="target-key" aria-live="polite">A</div><p id="target-hint">Usa el dedo indicado.</p></div>
+<div id="word-guide" class="word-guide" hidden><div class="word-guide-top"><span>RETO DE PALABRAS</span><b id="word-counter">PALABRA 1 / 4</b></div><div id="word-letters" class="word-letters" aria-label="Palabra que debes escribir"></div><p id="word-help">Escribe la palabra letra por letra, sin mirar el teclado.</p></div>
 
-  <main class="page">
-    <section class="welcome">
-      <div>
-        <p class="eyebrow">TU PRIMER PASO EN EL TECLADO</p>
-        <h1>Aprende a escribir.<br><span>Tecla por tecla.</span></h1>
-        <p class="intro">No necesitas experiencia. Te acompañamos desde lo más básico, con explicaciones sencillas y ejercicios a tu ritmo.</p>
-      </div>
-      <div class="welcome-art" aria-hidden="true"><div class="art-key">A</div><div class="art-key accent">S</div><div class="art-key">D</div><div class="art-key">F</div><div class="art-spark">✦</div></div>
-    </section>
-
-    <section class="workspace" aria-label="Área de aprendizaje">
-      <aside class="lesson-panel">
-        <div class="section-heading"><span>RUTA DE APRENDIZAJE</span><span id="lesson-count">01 / 03</span></div>
-        <nav id="lesson-list" class="lesson-list" aria-label="Lecciones">
-          <button class="lesson-item active" data-lesson="home"><span class="lesson-number">01</span><span><b>Conoce la fila central</b><small>Encuentra las teclas A S D F J K L Ñ</small></span><span class="lesson-status">●</span></button>
-          <button class="lesson-item" data-lesson="shift"><span class="lesson-number">02</span><span><b>La tecla Shift</b><small>Mayúsculas y símbolos</small></span><span class="lesson-status">○</span></button>
-          <button class="lesson-item" data-lesson="alt"><span class="lesson-number">03</span><span><b>La tecla Alt</b><small>Conoce la tecla modificadora</small></span><span class="lesson-status">○</span></button>
-        </nav>
-        <div class="tip-card"><span class="tip-icon">✦</span><div><b>Un consejo</b><p>Ve despacio. Primero buscamos precisión; la velocidad llegará con la práctica.</p></div></div>
-      </aside>
-
-      <section class="practice-panel">
-        <div class="practice-header"><div><p class="eyebrow" id="lesson-tag">LECCIÓN 01 · FUNDAMENTOS</p><h2 id="lesson-title">Conoce la fila central</h2></div><span class="step-chip" id="step-chip">Paso 1</span></div>
-        <p class="lesson-description" id="lesson-description">La fila central es el punto de partida. Observa las teclas y coloca tus dedos con suavidad.</p>
-        <div class="instruction" role="status"><span class="instruction-icon">⌨</span><span id="instruction-text">Pulsa la tecla <strong>A</strong> en tu teclado.</span></div>
-        <div class="target-area"><span class="target-label">TECLA QUE DEBES PRACTICAR</span><div class="target-key" id="target-key">A</div><p id="target-hint">Usa el dedo meñique de la mano izquierda.</p></div>
-        <div class="keyboard-wrap"><div class="keyboard-caption"><span>TECLADO DE REFERENCIA</span><span class="legend"><i></i> Tecla objetivo</span></div><div id="keyboard" class="keyboard" aria-label="Representación visual del teclado"></div></div>
-        <div class="exercise-footer"><div class="progress-block"><div class="progress-label"><span>Progreso de la lección</span><b id="progress-text">0%</b></div><div class="progress-track"><span id="progress-bar"></span></div></div><button id="restart-button" class="secondary-button" type="button">Reiniciar</button></div>
-        <div id="feedback" class="feedback" aria-live="polite">Cuando estés listo, pulsa la tecla indicada.</div>
-      </section>
-    </section>
-
-    <section class="stats" aria-label="Estadísticas de práctica">
-      <div><span class="stat-icon">⌁</span><span><b id="stat-keys">0</b><small>Teclas correctas</small></span></div>
-      <div><span class="stat-icon">◎</span><span><b id="stat-accuracy">—</b><small>Precisión</small></span></div>
-      <div><span class="stat-icon">◷</span><span><b id="stat-sessions">0</b><small>Lecciones completadas</small></span></div>
-    </section>
-    <footer><span>NEUROBOT · Aprende a tu ritmo</span><span>Tu progreso se guarda en este dispositivo.</span></footer>
-  </main>
-</body>
-</html>
+<div class="finger-guide" aria-label="Guía visual de dedos"><div class="finger-guide-heading"><span>GUÍA DE DEDOS</span><span id="finger-guide-caption">Prepara tus manos</span></div><div id="finger-guide-hands" class="finger-hands"><div class="hand-guide left-hand"><span class="hand-name">MANO IZQUIERDA</span><div class="finger-row"><span class="finger" data-finger="left-pinky"><i></i><small>Meñique</small></span><span class="finger" data-finger="left-ring"><i></i><small>Anular</small></span><span class="finger" data-finger="left-middle"><i></i><small>Medio</small></span><span class="finger" data-finger="left-index"><i></i><small>Índice</small></span><span class="finger thumb" data-finger="left-thumb"><i></i><small>Pulgar</small></span></div></div><div class="hand-guide right-hand"><span class="hand-name">MANO DERECHA</span><div class="finger-row"><span class="finger thumb" data-finger="right-thumb"><i></i><small>Pulgar</small></span><span class="finger" data-finger="right-index"><i></i><small>Índice</small></span><span class="finger" data-finger="right-middle"><i></i><small>Medio</small></span><span class="finger" data-finger="right-ring"><i></i><small>Anular</small></span><span class="finger" data-finger="right-pinky"><i></i><small>Meñique</small></span></div></div></div><p class="finger-guide-note">El dedo iluminado es el que debes utilizar. Mantén los demás relajados.</p></div>
+<div class="keyboard-wrap"><div class="keyboard-caption"><span>MAPA VISUAL DEL TECLADO</span><span class="legend">⇧ Shift · AltGr · <i></i> Objetivo</span></div><div id="keyboard" class="keyboard" aria-label="Representación visual de un teclado QWERTY"></div><p id="layout-note" class="layout-note"></p><p id="device-note" class="device-note" role="status">Selecciona el formato que coincida con tu teclado físico.</p></div><div class="keyboard-filters" aria-label="Configuración del teclado"><label for="layout-select">Idioma del teclado<select id="layout-select" aria-label="Distribución del teclado"><option value="latam">Español Latinoamérica</option><option value="es">Español España</option><option value="us">English US</option></select></label><label for="keyboard-size-select">Tamaño del teclado<select id="keyboard-size-select" aria-label="Formato físico del teclado"><option value="standard">Teclado completo</option><option value="laptop14">Laptop 14 pulgadas · sin numpad</option><option value="laptop16">Laptop 16 pulgadas · numpad (si existe)</option></select></label></div>
+<div class="exercise-footer"><div class="progress-block"><div class="progress-label"><span>Progreso de la lección</span><b id="progress-text">0%</b></div><div class="progress-track" role="progressbar" aria-label="Progreso de la lección" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-bar"></span></div></div><button id="restart-button" class="secondary-button" type="button">Reiniciar</button></div>
+<div id="feedback" class="feedback" aria-live="polite">Cuando estés listo, pulsa la tecla indicada.</div><button id="help-button" class="help-button" type="button" aria-expanded="false" aria-controls="help-panel">¿Cómo se practica?</button>
+<div id="help-panel" class="help-panel" hidden><b>Consejos para comenzar</b><ul><li>Siéntate con la espalda apoyada y hombros relajados.</li><li>Mira la pantalla y utiliza las marcas de referencia de F y J.</li><li>Pulsa y suelta; no mantengas las teclas salvo que la instrucción pida una combinación.</li><li>Si una etiqueta no coincide con tu teclado, revisa la distribución seleccionada.</li></ul></div></section></section>
+<section class="stats" aria-label="Estadísticas de aprendizaje"><div><span class="stat-icon">⌁</span><span><b id="stat-keys">0</b><small>Teclas correctas</small></span></div><div><span class="stat-icon">◎</span><span><b id="stat-accuracy">—</b><small>Precisión acumulada</small></span></div><div><span class="stat-icon">◷</span><span><b id="stat-sessions">0</b><small>Lecciones completadas</small></span></div><div><span class="stat-icon">↗</span><span><b id="stat-speed">0</b><small>Teclas correctas/minuto</small></span></div><div><span class="stat-icon">⌕</span><span><b id="stat-errors">—</b><small>Tecla a reforzar</small></span></div><div><span class="stat-icon">★</span><span><b id="stat-streak">0</b><small>Racha actual</small></span></div></section><section class="daily-goal" aria-label="Objetivo diario"><div class="daily-goal-heading"><b>Objetivo diario</b><span id="daily-count">0 / 20</span></div><div class="daily-goal-track" role="progressbar" aria-label="Teclas correctas del objetivo diario" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="daily-progress"></span></div><p id="daily-message" aria-live="polite">20 teclas correctas para completar tu objetivo.</p></section>
+<footer><span>NEUROBOT · Aprende a tu ritmo</span><span>Tu progreso se guarda en este dispositivo.</span></footer></main></body></html>

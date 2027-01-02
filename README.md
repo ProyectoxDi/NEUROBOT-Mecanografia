@@ -1,48 +1,73 @@
 # NEUROBOT Mecanografía
 
-Plataforma educativa de mecanografía para principiantes absolutos, estudiantes y adultos.
-El proyecto comienza como una aplicación web estática, sin dependencias de pago.
+Plataforma educativa de mecanografía para principiantes absolutos, estudiantes y adultos. Aplicación web estática, sin frameworks ni dependencias externas.
 
 ## Estado
-**MVP inicial — base de producto y experiencia interactiva.** No es todavía una plataforma completa.
+MVP ampliado en `develop`: ocho lecciones progresivas, teclado visual con símbolos alternativos, distribución seleccionable y métricas locales. Pendiente de validación manual con personas principiantes y teclados físicos.
 
-## Funcionalidades incluidas
-- Selección inicial de distribución: Español Latinoamérica, Español España y US English.
-- Teclado virtual visual con resaltado de la tecla objetivo.
-- Lecciones introductorias de fila central, Shift y Alt.
-- Ejercicios guiados con progreso, precisión y retroalimentación.
-- Persistencia local del progreso mediante `localStorage`.
-- Diseño adaptable a pantallas pequeñas.
+## Aprendizaje incluido
+1. Primera fila: ubicación de la fila central y dedo recomendado.
+2. Conoce tus dedos: alcance de la fila superior e inferior.
+3. Mayúsculas y símbolos: combinaciones reales con Shift y símbolos de ejemplo.
+4. La tecla Alt: reconocimiento de Alt izquierdo y derecho.
+5. Alt y AltGr: reconocimiento de ambos modificadores y su diferencia.
+6. Símbolos con AltGr: práctica de caracteres adicionales disponibles en la distribución.
+7. Símbolos del teclado: signos principales y combinaciones con Shift para las distribuciones LATAM, España y US.
+8. Primeras palabras: práctica de texto corto con guía letra por letra.
 
-## Ejecutar localmente
-No requiere instalación ni compilación. Abre `index.html` en un navegador moderno.
-Para un servidor local, puedes ejecutar `python -m http.server 8000` desde la raíz y visitar `http://localhost:8000`.
+## Distribuciones
+Se ofrecen Español Latinoamérica, Español España e English US. El teclado visual muestra el símbolo principal y, cuando está definido, los símbolos con Shift y AltGr. La práctica de símbolos se genera según la distribución seleccionada. Las variantes regionales, teclados ISO/ANSI, teclas muertas y asignaciones personalizadas pueden diferir; el mapa es una guía y no una garantía universal de salida de caracteres.
 
-## Estructura
-```text
-.
-├── index.html
-├── src/
-│   ├── app.js
-│   └── styles.css
-├── docs/
-│   └── architecture.md
-├── .gitignore
-└── README.md
-```
+## Evaluación
+- Precisión acumulada: pulsaciones correctas / intentos.
+- Teclas correctas por minuto (KPM): velocidad de pulsación, no palabras por minuto.
+- Lecciones completadas, racha actual y tecla con más errores.
+- El progreso se almacena localmente en el navegador. No hay cuenta ni sincronización.
 
-## Limitaciones conocidas del MVP
-- La detección de teclas depende de la distribución real configurada en el sistema y del navegador.
-- Los atajos Alt varían según sistema operativo, navegador, idioma y aplicación. Los ejemplos se presentan como práctica de modificador, no como combinaciones universales.
-- El teclado virtual es una guía visual; no sustituye la configuración del teclado físico.
-- No hay cuentas, sincronización entre dispositivos ni analítica remota.
+## Tutor adaptativo y objetivo diario
+- Las pistas de error se ajustan según la repetición de fallos en cada tecla: orientación inicial, refuerzo de dedo y recomendación de pausa.
+- Objetivo diario de 20 pulsaciones correctas, con barra de progreso y reinicio automático al cambiar de día local.
+- El objetivo y las estadísticas se guardan localmente; no se envían datos a un servidor.
 
-## Próximas etapas propuestas
-1. Validar el MVP con usuarios principiantes.
-2. Añadir más distribuciones y un mapa completo de teclas.
-3. Desarrollar rutas curriculares y evaluaciones.
-4. Añadir accesibilidad, perfiles y métricas de aprendizaje.
-5. Preparar despliegue Cloudflare Pages y pruebas automatizadas.
+## Accesibilidad y ergonomía
+- Controles con foco visible, etiquetas y mensajes de estado.
+- Instrucciones textuales que acompañan el teclado visual.
+- Diseño adaptable para pantallas pequeñas.
+- Recomendaciones de postura sin prometer prevención médica.
+- Se requiere una revisión real con lector de pantalla y usuarios con distintas necesidades.
 
-## Licencia
-Pendiente de decisión del responsable del proyecto.
+## Limitaciones técnicas
+- Alt y AltGr pueden ser interceptados o reportados de forma diferente por navegador, sistema operativo y teclado.
+- AltGr se valida mediante `getModifierState("AltGraph")`; las combinaciones disponibles dependen del teclado físico, el sistema operativo y la distribución activa.
+- La tecla Alt izquierda se enseña como modificador independiente; no se fuerzan atajos del sistema operativo para evitar cambiar ventanas o abrir menús accidentalmente.
+- La fila numérica superior se practica del 1 al 0, asignando cada tecla a un dedo recomendado.
+- Los eventos de teclado de una sola tecla no sustituyen ejercicios de texto corrido ni permiten calcular WPM de forma válida.
+- Las métricas y el progreso residen en el dispositivo y pueden borrarse al limpiar los datos del navegador.
+
+## Ejecutar
+Abre `index.html` o inicia `python -m http.server 8000`.
+
+## Pruebas
+Con Node.js 18 o superior: `node --test`. GitHub Actions ejecuta comprobaciones sintácticas y pruebas unitarias.
+
+
+### Guía visual y práctica de palabras
+La interfaz incluye una guía dinámica de dedos que resalta la mano y el dedo sugeridos, animación sutil al acertar y una lección de palabras cortas construidas con teclas de la fila central (sal, ala, sala, las). La práctica presenta el avance letra por letra y respeta la preferencia del sistema para reducir movimiento.
+
+\n## Experiencia de práctica ampliada
+- Tema claro y oscuro, con preferencia guardada en el dispositivo.
+- Lección de bloque numérico que distingue físicamente las teclas Numpad de la fila superior.
+- Reto mixto de repaso con Shift, AltGr y teclado numérico.
+- Ruta didáctica con introducción, objetivo visible, guía de dedos, práctica por pasos y retroalimentación inmediata.
+- La distribución elegida debe coincidir con el teclado físico y el sistema operativo.
+
+
+## Temario de 10 sesiones y adaptación al teclado físico
+La ruta de aprendizaje se organiza en diez sesiones: postura y fila guía; Shift; Shift con números; códigos Alt de Windows; caracteres especiales; puntuación; operadores matemáticos; símbolos de programación; combinaciones frecuentes; y evaluación integral.
+
+El formato físico se selecciona por separado de la distribución lingüística:
+- **Teclado completo:** permite practicar el bloque numérico dedicado.
+- **Laptop de 14 pulgadas sin numpad:** las actividades de bloque numérico se sustituyen por práctica con la fila superior. Los códigos Alt de Windows se explican como contenido conceptual, pero no se evalúan como si la fila superior fuera el teclado numérico.
+- **Laptop de 16 pulgadas:** el selector indica que el bloque numérico depende del modelo. Si el equipo no lo incluye, debe seleccionarse el formato compacto.
+
+**Importante:** los códigos Alt de Windows dependen del sistema operativo, de la configuración y de la página de códigos. El resultado de un código no se garantiza en todos los programas. AltGr es una combinación distinta y no sustituye universalmente a Alt + numpad.
