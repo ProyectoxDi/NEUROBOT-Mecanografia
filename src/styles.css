@@ -204,3 +204,32 @@ body[data-theme="light"] .typed-output.has-error:not(.is-empty):after{color:#a52
 body[data-theme="light"] .keyboard-filters{border-color:#cbd8e5}
 body[data-theme="light"] .keyboard-filters label{color:#40566d}
 @media(max-width:600px){.keyboard-filters{display:grid;grid-template-columns:1fr;gap:9px}.keyboard-filters select{min-width:0}.typing-result-heading .clear-typed{position:static}.typing-result-heading{justify-content:space-between}.typing-result{padding:11px}.typed-output{min-height:52px}}
+
+
+/* Distribución final: el mapa ocupa el ancho útil y conserva proporciones físicas. */
+.page{width:min(100%,1600px);margin-inline:auto;padding-inline:clamp(10px,1.35vw,22px)}
+.workspace{grid-template-columns:minmax(215px,250px) minmax(0,1fr);gap:13px}
+.practice-panel{min-width:0}
+.keyboard-wrap{width:100%;min-width:0}
+.keyboard{width:100%;max-width:none;min-width:0;gap:clamp(4px,.65vw,9px)}
+.keyboard-main{min-width:0;width:100%}
+.keyboard-main .key-row{width:100%;min-width:0;gap:clamp(2px,.28vw,4px)}
+.keyboard-main .key{min-width:0;height:clamp(32px,3.2vw,44px);padding-inline:2px}
+.keyboard-main .key.wide{min-width:0}
+.keyboard-main .key.space{min-width:0}
+.keyboard-numpad{min-width:0}
+.keyboard-numpad .key-row{gap:clamp(2px,.25vw,4px)}
+.keyboard-numpad .key{min-width:0;height:clamp(32px,3.2vw,44px);padding-inline:2px}
+.keyboard-laptop14{grid-template-columns:minmax(0,1fr)}
+.keyboard-laptop14 .keyboard-main{grid-column:1}
+.keyboard-laptop14 .keyboard-main .key{height:clamp(31px,3vw,42px)}
+.keyboard-laptop16{grid-template-columns:minmax(0,1fr) minmax(126px,18%)}
+.keyboard-laptop16 .keyboard-main .key{height:clamp(30px,2.9vw,41px)}
+.keyboard-laptop16 .keyboard-numpad .key{height:clamp(30px,2.9vw,41px)}
+.keyboard-filters{width:fit-content;max-width:100%;margin-inline:auto}
+.typing-result{max-width:100%;text-align:center}
+.typed-output{width:100%;overflow-wrap:anywhere}
+@media(min-width:1500px){.workspace{grid-template-columns:250px minmax(0,1fr)}}
+@media(max-width:1050px){.workspace{grid-template-columns:minmax(0,1fr)}.keyboard{max-width:100%}}
+@media(max-width:700px){.page{padding-inline:8px}.keyboard{gap:4px}.keyboard-main .key{height:clamp(25px,6vw,34px)}.keyboard-main .key-row{gap:2px}.keyboard-laptop16{grid-template-columns:minmax(0,1fr) 76px}.keyboard-laptop16 .keyboard-numpad .key{height:clamp(25px,6vw,34px)}.keyboard-filters{width:100%}}
+@media(max-width:420px){.keyboard-laptop16{grid-template-columns:minmax(0,1fr) 68px}.keyboard-main .key{font-size:6px}.keyboard-numpad .key{font-size:6px}}
