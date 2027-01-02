@@ -60,3 +60,14 @@ La interfaz incluye una guía dinámica de dedos que resalta la mano y el dedo s
 - Reto mixto de repaso con Shift, AltGr y teclado numérico.
 - Ruta didáctica con introducción, objetivo visible, guía de dedos, práctica por pasos y retroalimentación inmediata.
 - La distribución elegida debe coincidir con el teclado físico y el sistema operativo.
+
+
+## Temario de 10 sesiones y adaptación al teclado físico
+La ruta de aprendizaje se organiza en diez sesiones: postura y fila guía; Shift; Shift con números; códigos Alt de Windows; caracteres especiales; puntuación; operadores matemáticos; símbolos de programación; combinaciones frecuentes; y evaluación integral.
+
+El formato físico se selecciona por separado de la distribución lingüística:
+- **Teclado completo:** permite practicar el bloque numérico dedicado.
+- **Laptop de 14 pulgadas sin numpad:** las actividades de bloque numérico se sustituyen por práctica con la fila superior. Los códigos Alt de Windows se explican como contenido conceptual, pero no se evalúan como si la fila superior fuera el teclado numérico.
+- **Laptop de 16 pulgadas:** el selector indica que el bloque numérico depende del modelo. Si el equipo no lo incluye, debe seleccionarse el formato compacto.
+
+**Importante:** los códigos Alt de Windows dependen del sistema operativo, de la configuración y de la página de códigos. El resultado de un código no se garantiza en todos los programas. AltGr es una combinación distinta y no sustituye universalmente a Alt + numpad.
