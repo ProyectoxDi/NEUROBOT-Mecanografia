@@ -278,3 +278,7 @@ body[data-theme="light"] .alt-code-grid span{background:#fff;border-color:#d3e0e
 body[data-theme="light"] .alt-code-grid b{color:#08796e}
 body[data-theme="light"] .alt-code-reference .alt-code-note{background:#e1f3ef;color:#075f57}
 @media(max-width:600px){.alt-code-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Aviso de adaptación según la presencia real del bloque numérico. */
+.device-note{margin:8px 0 0;padding:8px 10px;border:1px solid #3b526b;border-radius:8px;background:#1b2d42;color:#c8d7e7;font-size:11px;line-height:1.5}
+body[data-theme="light"] .device-note{background:#edf4f8;border-color:#cbd9e5;color:#354d63}
